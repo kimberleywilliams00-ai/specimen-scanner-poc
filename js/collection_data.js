@@ -4,7 +4,7 @@
 const DATA={
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "directoryUrl": "https://tests.lifelabs.com/",
-"lastChecked": "2026-10-27",
+"lastChecked": "2026-12-15",
 "entries": [
 {
 "id": "acr_urine",
@@ -82,7 +82,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-06-30",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "urine",
@@ -179,7 +179,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -271,7 +271,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-10-09",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -368,7 +368,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-06-30",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/SPECIFIC-ALLERGEN-IgE-Lower-Mainland",
 "collect": [
 {
@@ -406,7 +406,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/SPECIFIC-ALLERGEN-IgE-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "alp",
@@ -468,7 +468,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-10-09",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -559,7 +559,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-03-19",
-"lastChecked": "2026-10-20",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/ALPHA-1-ANTITRYPSIN-Lower-Mainland",
 "collect": [
 {
@@ -588,7 +588,7 @@ const DATA={
 "patientInstructionDocs": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/ALPHA-1-ANTITRYPSIN-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-20"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "alt",
@@ -653,7 +653,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-10-09",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -740,7 +740,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-02-05",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/ANTI-MULLERIAN-HORMONE-Lower-Mainland",
 "collect": [
 {
@@ -767,7 +767,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/ANTI-MULLERIAN-HORMONE-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "amylase",
@@ -826,7 +826,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-10-09",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/AMYLASE-Lower-Mainland",
 "collect": [
 {
@@ -856,7 +856,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/AMYLASE-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "anti_dna_antibody",
@@ -926,7 +926,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-05-28",
-"lastChecked": "2026-10-20",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/ANTI-DNA-ANTIBODY-Lower-Mainland",
 "collect": [
 {
@@ -957,7 +957,7 @@ const DATA={
 "patientInstructionDocs": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/ANTI-DNA-ANTIBODY-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-20"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "anti_dnase_b",
@@ -1020,7 +1020,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-05-28",
-"lastChecked": "2026-10-20",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/ANTI-DNASE-B-Lower-Mainland",
 "collect": [
 {
@@ -1054,7 +1054,7 @@ const DATA={
 "patientInstructionDocs": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/ANTI-DNASE-B-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-20"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "anti_nuclear_antibody",
@@ -1121,8 +1121,8 @@ const DATA={
 "Performing laboratory not named."
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
-"lastPublished": "2026-02-23",
-"lastChecked": "2026-10-20",
+"lastPublished": "2026-12-01",
+"lastChecked": "2026-12-15",
 "printedUrl": "https://tests.lifelabs.com/s/article/ANTI-NUCLEAR-ANTIBODY-Lower-Mainland",
 "collect": [
 {
@@ -1151,7 +1151,7 @@ const DATA={
 "patientInstructionDocs": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/ANTI-NUCLEAR-ANTIBODY-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-20"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-15"
 },
 {
 "id": "apo_a1",
@@ -1215,7 +1215,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/APOLIPOPROTEIN-A1-Lower-Mainland",
 "collect": [
 {
@@ -1245,7 +1245,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/APOLIPOPROTEIN-A1-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "apo_b",
@@ -1298,8 +1298,8 @@ const DATA={
 "form": "",
 "performingLab": "",
 "additionalInfo": [
-"If unable to meet criteria, refer patient to the nearest LifeLabs Patient Service Centre with a completed lab",
-"requisition."
+"In accordance with MSC protocol, Apolipoprotein B is not MSP billable when ordered with a full or partial lipid profile unless a diagnosis of complex dyslipidemia is included on the requisition.",
+"If Apolipoprotein B is not eligible to be billed under MSP, the patient will be asked to pay at time of service. If the patient declines to pay, a comment will be included on the final report indicating that the test was not performed as the conditions of MSC guidelines were not met."
 ],
 "reflex": "",
 "patientInstructionDocs": [],
@@ -1310,8 +1310,8 @@ const DATA={
 "Performing laboratory and destination are not named on the page (LifeLabs requisition)."
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
-"lastPublished": "2026-10-09",
-"lastChecked": "2026-10-13",
+"lastPublished": "2026-12-07",
+"lastChecked": "2026-12-15",
 "printedUrl": "https://tests.lifelabs.com/s/article/APOLIPOPROTEIN-B100-Lower-Mainland",
 "collect": [
 {
@@ -1341,7 +1341,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/APOLIPOPROTEIN-B100-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-15"
 },
 {
 "id": "ast",
@@ -1405,7 +1405,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-10-09",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -1508,7 +1508,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-06-07",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-15",
 "printedUrl": "https://tests.lifelabs.com/s/article/BETA-hCG-Lower-Mainland",
 "collect": [
 {
@@ -1537,7 +1537,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/BETA-hCG-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-15"
 },
 {
 "id": "bhb",
@@ -1591,7 +1591,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2025-07-24",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/BETA-HYDROXYBUTYRATE-Lower-Mainland",
 "collect": [
 {
@@ -1618,7 +1618,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/BETA-HYDROXYBUTYRATE-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "bilirubin_direct",
@@ -1687,7 +1687,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-10-09",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -1776,7 +1776,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2025-10-26",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -1867,7 +1867,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-10-09",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -1958,7 +1958,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/COMPLEMENT-C3-Lower-Mainland",
 "collect": [
 {
@@ -1988,7 +1988,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/COMPLEMENT-C3-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "c4",
@@ -2047,7 +2047,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/COMPLEMENT-C4-Lower-Mainland",
 "collect": [
 {
@@ -2077,7 +2077,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/COMPLEMENT-C4-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "c_diff",
@@ -2151,7 +2151,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "swab",
@@ -2242,7 +2242,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/CA-125-Lower-Mainland",
 "collect": [
 {
@@ -2272,7 +2272,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/CA-125-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "ca153",
@@ -2336,7 +2336,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/CA-15-3-Lower-Mainland",
 "collect": [
 {
@@ -2366,7 +2366,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/CA-15-3-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "ca199",
@@ -2429,7 +2429,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/CA-19-9-Lower-Mainland",
 "collect": [
 {
@@ -2459,7 +2459,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/CA-19-9-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "calcium",
@@ -2522,7 +2522,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-10-09",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -2566,7 +2566,7 @@ const DATA={
 "discipline": "Chemistry",
 "methodology": "Particle-enhanced turbidimetric inhibition immunoassay (PETINIA)",
 "specimenType": "Blood (Serum)",
-"frequency": "3. Usual collection is trough level. 4. Best time to collect trough is immediately prior to next dose. 5. Second best time to collect trough is 6-8 hours post medication. 6. Best time to collect peak is 2 hours post medication.",
+"frequency": "7x per/wk",
 "specimenStability": "",
 "turnaroundTime": "",
 "container": "SST Gold top 3.5 mL",
@@ -2575,7 +2575,11 @@ const DATA={
 "1. Do not confuse this test with FREE TEGRETOL",
 "2. Indicate on the requisition:",
 "Medication time",
-"Medication date"
+"Medication date",
+"3. Usual collection is trough level.",
+"4. Best time to collect trough is immediately prior to next dose.",
+"5. Second best time to collect trough is 6-8 hours post medication.",
+"6. Best time to collect peak is 2 hours post medication."
 ],
 "includes": [],
 "handling": [
@@ -2611,7 +2615,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-15",
 "printedUrl": "https://tests.lifelabs.com/s/article/CARBAMAZEPINE-Lower-Mainland",
 "collect": [
 {
@@ -2641,7 +2645,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/CARBAMAZEPINE-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-15"
 },
 {
 "id": "carotene",
@@ -2717,7 +2721,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-02-14",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/CAROTENE-Lower-Mainland",
 "collect": [
 {
@@ -2752,7 +2756,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/CAROTENE-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "cd4_sph",
@@ -2822,7 +2826,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-03-04",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -2931,7 +2935,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/CERULOPLASMIN-Lower-Mainland",
 "collect": [
 {
@@ -2961,7 +2965,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/CERULOPLASMIN-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "ck",
@@ -3021,7 +3025,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -3113,7 +3117,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/CLOZAPINE-Lower-Mainland",
 "collect": [
 {
@@ -3149,7 +3153,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/CLOZAPINE-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "cortisol_am",
@@ -3226,7 +3230,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-09-10",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/CORTISOL-AM-Lower-Mainland",
 "collect": [
 {
@@ -3253,7 +3257,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/CORTISOL-AM-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "cortisol_pm",
@@ -3323,7 +3327,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-02-14",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/CORTISOL-PM-Lower-Mainland",
 "collect": [
 {
@@ -3350,7 +3354,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/CORTISOL-PM-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "cortisol_random",
@@ -3410,7 +3414,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-08-28",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/CORTISOL-RANDOM-Lower-Mainland",
 "collect": [
 {
@@ -3437,7 +3441,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/CORTISOL-RANDOM-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "creatinine",
@@ -3503,7 +3507,7 @@ const DATA={
 "ambiguities": [],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-10-09",
-"lastChecked": "2026-10-10",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -3595,7 +3599,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2025-03-03",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/C-REACTIVE-PROTEIN-Lower-Mainland",
 "collect": [
 {
@@ -3625,7 +3629,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/C-REACTIVE-PROTEIN-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "cs_nose_wound",
@@ -3698,7 +3702,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2025-10-21",
-"lastChecked": "2026-10-21",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/C-S-NOSE--WOUND--Lower-Mainland",
 "collect": [
 {
@@ -3740,7 +3744,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/C-S-NOSE--WOUND--Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-21"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "cs_sputum",
@@ -3819,7 +3823,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-01-16",
-"lastChecked": "2026-10-21",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/C-S-SPUTUM-Lower-Mainland",
 "collect": [
 {
@@ -3848,7 +3852,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/C-S-SPUTUM-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-21"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "cs_throat",
@@ -3893,7 +3897,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-01-16",
-"lastChecked": "2026-10-21",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/C-S-THROAT-Lower-Mainland",
 "collect": [
 {
@@ -3920,7 +3924,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/C-S-THROAT-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-21"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "cs_urine",
@@ -4022,7 +4026,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-07-23",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "urine",
@@ -4162,8 +4166,8 @@ const DATA={
 "Mapped from \"Urinalysis: Macroscopic -> Urine Culture if pyuria/nitrite\" together with URINE MACROSCOPIC (the urinalysis part); this page: \"If C&S and UA are ordered place both labels on the single container.\""
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
-"lastPublished": "2026-03-02",
-"lastChecked": "2026-10-11",
+"lastPublished": "2026-12-14",
+"lastChecked": "2026-12-15",
 "collect": [
 {
 "kind": "urine",
@@ -4206,7 +4210,7 @@ const DATA={
 {
 "id": "cs_vag_chronic",
 "title": "C&S VAG CHRONIC",
-"name": "C&S Vaginal - Chronic (incl. Trichomonas)",
+"name": "C&S Vaginal - Chronic",
 "region": "Lower Mainland",
 "aka": [
 "C AND S VAGINA CHRONIC",
@@ -4214,9 +4218,8 @@ const DATA={
 "GAS VAGINA",
 "GROUP A STREP VAGINIA",
 "GROUP A STREPTOCOCCUS VAGINIA",
-"TRICHOMONAS VAG CHRONIC",
 "VAGINA C&S CHRONIC",
-"VAG CHRONIC AND TRICHOMONAS"
+"VAG CHRONIC"
 ],
 "dictIds": [
 "vaginitis_chronic"
@@ -4227,64 +4230,58 @@ const DATA={
 "frequency": "7x per/wk",
 "specimenStability": "",
 "turnaroundTime": "",
-"container": "Swab (Copan) + Swab (Aptima), or Swab (Copan) + Urine",
+"container": "Swab (Copan with Amies)",
 "collectionVolume": "",
 "preTestPrep": [
-"For use on swabs from patients with recurrent or chronic Vaginal infections.",
+"For use on swabs from patients with recurrent or chronic vaginal infections.",
 "Includes:",
 "Vag culture",
 "Yeast",
-"Stained smear for BV",
-"Trichomonas (requires Aptima swab or Urine)"
+"Stained smear for BV"
 ],
 "includes": [
 "Vag culture",
 "Yeast",
-"Stained smear for BV",
-"Trichomonas (requires Aptima swab or Urine)"
+"Stained smear for BV"
 ],
 "handling": [
-"1. Ensure all genital swabs and smears from the same patient are banded together.",
-"2. When swabs are collected:",
-"Label the red capped Copan swab and include the site: Vagina",
-"Label the Aptima swab and include the site",
-"3. Ensure all genital swabs and smears from the same patient are banded together.",
-"4. When swab and urine collected:",
-"Label the red capped Copan swab and include the site: Vagina",
-"Label on the urine container and include test request: Trichomonas",
-"Do not aliquot the urine"
+"Label swab with:",
+"full name of patient",
+"one other unique identifier (i.e. DOB and/or medical health number)",
+"name of test and collection site",
+"date and time of collection",
+"Ensure all genital swabs and smears from the same patient are banded together.",
+"Package specimen in specimen transport bag.",
+"Seal bag.",
+"Place folded requisition in sleeve of bag."
 ],
 "labelling": [
-"Label the red capped Copan swab and include the site: Vagina",
-"Label the Aptima swab and include the site",
-"Label on the urine container and include test request: Trichomonas",
+"Label swab with:",
+"full name of patient",
+"one other unique identifier (i.e. DOB and/or medical health number)",
+"name of test and collection site",
+"date and time of collection",
 "Ensure all genital swabs and smears from the same patient are banded together."
 ],
-"storageTemp": "Refrigerate or Room Temperature",
+"storageTemp": "Room Temperature",
 "form": "",
 "performingLab": "",
 "additionalInfo": [
-"Healthcare providers information for:",
-"1. Changes to Trichomonas vaginalis testing",
-"2. Collection changes and ordering supplies.",
-"3. Clinician's guide to sample collection for GENITAL sites"
+"Microbiology Specimen Containers"
 ],
 "reflex": "",
 "patientInstructionDocs": [],
 "patientPrep": [],
 "stability": [],
 "orderNotes": [],
-"ambiguities": [
-"Handling steps 1 and 3 are identical (\"banded together\").",
-"Urine volume / container type for the Trichomonas urine option is not stated; kept separate from any urinalysis cup."
-],
+"ambiguities": [],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
-"lastPublished": "2023-11-29",
-"lastChecked": "2026-10-10",
+"lastPublished": "2026-11-02",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "swab",
-"container": "Swab (Copan)",
+"container": "Swab (Copan with Amies)",
 "count": 1,
 "centrifuge": null,
 "clotMinutes": null,
@@ -4297,43 +4294,23 @@ const DATA={
 "tests": "Vag culture, yeast, smear for BV",
 "noShare": true,
 "notes": [
-"Label the red capped Copan swab and include the site: Vagina"
+"Label swab with:",
+"full name of patient",
+"one other unique identifier (i.e. DOB and/or medical health number)",
+"name of test and collection site",
+"date and time of collection"
 ],
-"temp": "Refrigerate or Room Temperature",
+"temp": "Room Temperature",
 "destGroup": "",
-"bag": ""
-},
-{
-"kind": "swab",
-"container": "Swab (Aptima)",
-"altContainer": "Urine",
-"count": 1,
-"centrifuge": null,
-"clotMinutes": null,
-"rcf": null,
-"spinMinutes": null,
-"volume": "",
-"volumeMl": null,
-"destination": "",
-"form": "",
-"tests": "Trichomonas",
-"noShare": true,
-"notes": [
-"Trichomonas (requires Aptima swab or Urine)",
-"Label the Aptima swab and include the site",
-"Label on the urine container and include test request: Trichomonas",
-"Do not aliquot the urine"
-],
-"temp": "Refrigerate or Room Temperature",
-"destGroup": "",
-"bag": ""
+"bag": "specimen transport bag"
 }
 ],
 "includesDictIds": [],
 "requisitionNotes": [],
+"fetchedUrl": "https://tests.lifelabs.com/s/article/C-S-VAG-CHRONIC-Lower-Mainland",
 "sourceUrl": "https://tests.lifelabs.com/s/article/C-S-VAG-CHRONIC-Lower-Mainland",
-"sourceUrlVerified": false,
-"sourceUrlNote": "pattern-based, unverified"
+"sourceUrlVerified": true,
+"sourceUrlNote": "URL of the LifeLabs directory page, opened and read on 2026-12-14"
 },
 {
 "id": "cs_wound",
@@ -4416,7 +4393,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2025-09-16",
-"lastChecked": "2026-10-21",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/C-S-WOUND-Lower-Mainland",
 "collect": [
 {
@@ -4469,7 +4446,7 @@ const DATA={
 "perDictId": true,
 "sourceUrl": "https://tests.lifelabs.com/s/article/C-S-WOUND-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-21"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "ct_gc_genital",
@@ -4543,7 +4520,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2025-11-04",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "swab",
@@ -4647,7 +4624,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-10-06",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "swab",
@@ -4698,7 +4675,9 @@ const DATA={
 "NEISSERIA GONORRHOEAE & CHLAMYDIA SELF COLLECTED",
 "TRICHOMONAS SELF COLLECTED VAGINAL SWAB"
 ],
-"dictIds": [],
+"dictIds": [
+"ct_gc_trich_self"
+],
 "discipline": "Microbiology",
 "methodology": "",
 "specimenType": "Swab",
@@ -4737,12 +4716,12 @@ const DATA={
 "stability": [],
 "orderNotes": [],
 "ambiguities": [
-"No scanner test maps to this page yet (self-collected kit given to the client); kept for reference and for the kit-sharing evidence.",
+"Scanner test ct_gc_trich_self (v3.9.5). v3.9.7 (K. Williams 2026-12-15): card = this LifeLabs page (container, storage, notes) + the patient instructions it links to (Doc.#49222 Ver 2.0), steps on the card face with a link to the PDF.",
 "Container is not in a Container field: Pre-Test Preparation names \"Aptima Multitest swab for Patient Self Collection\"."
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-03-31",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-15",
 "collect": [
 {
 "kind": "swab",
@@ -4761,7 +4740,14 @@ const DATA={
 "noShare": true,
 "destGroup": "",
 "bag": "specimen transport bag",
-"temp": "Refrigerate or Room Temperature"
+"temp": "Refrigerate or Room Temperature",
+"cardDocs": [
+{
+"text": "Self-Collected Vaginal Swab - for CTGC or Trichomonas Testing Aptima Multitest Swab",
+"url": "https://lifelabs.azureedge.net/lifelabs-wp-cdn/2019/01/Chlamydia-Gonorrhea-Trichomonas-Self-collected-vaginal-swab.pdf",
+"doc": "LifeLabs Doc.#49222 Ver 2.0"
+}
+]
 }
 ],
 "patientInstructionGuide": "ll_doc49222",
@@ -4849,7 +4835,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-08-19",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-15",
 "collect": [
 {
 "kind": "urine",
@@ -4875,21 +4861,12 @@ const DATA={
 "temp": "Refrigerated (2-8°C)"
 }
 ],
-"dictIdsVia": {
-"urine_trich": {
-"guide": "ll_doc31847",
-"quote": "Chlamydia, Gonorrhea and Trichomonas nucleic acid amplification testing can be performed from a single APTIMA swab or urine specimen.",
-"also": {
-"guide": "ll_doc38123",
-"quote": "Urine for Chlamydia trachomatis(CT), Neisseria gonorrhoeae (GC),Trichomonas vaginalis or Mycoplasma genitalium"
-}
-}
-},
 "patientInstructionGuide": "ll_doc38123",
 "includesDictIds": [],
-"sourceUrl": "https://tests.lifelabs.com/s/article/CHLAMYDIA---GC-DNA-ASSAY---URINE-Lower-Mainland",
-"sourceUrlVerified": false,
-"sourceUrlNote": "pattern-based, unverified"
+"fetchedUrl": "https://tests.lifelabs.com/s/article/CHLAMYDIA--GC-DNA-ASSAY---URINE-Lower-Mainland",
+"sourceUrl": "https://tests.lifelabs.com/s/article/CHLAMYDIA--GC-DNA-ASSAY---URINE-Lower-Mainland",
+"sourceUrlVerified": true,
+"sourceUrlNote": "URL of the LifeLabs directory page, opened and read on 2026-12-15"
 },
 {
 "id": "ctx",
@@ -4947,7 +4924,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-03-10",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/C-TELOPEPTIDE-Lower-Mainland",
 "collect": [
 {
@@ -4982,7 +4959,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/C-TELOPEPTIDE-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "d_dimer",
@@ -5044,7 +5021,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2025-10-26",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/D-DIMER-Lower-Mainland",
 "collect": [
 {
@@ -5071,7 +5048,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/D-DIMER-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "dheas",
@@ -5136,7 +5113,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/DEHYDROEPIANDROSTERONE--DHEAS--Lower-Mainland",
 "collect": [
 {
@@ -5166,7 +5143,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/DEHYDROEPIANDROSTERONE--DHEAS--Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "electrolytes_cl_co2",
@@ -5239,7 +5216,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2025-01-23",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -5314,7 +5291,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [],
 "includesDictIds": [],
 "requisitionNotes": [],
@@ -5385,7 +5362,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -5520,7 +5497,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-02-24",
-"lastChecked": "2026-10-20",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/ENA-Lower-Mainland",
 "collect": [
 {
@@ -5549,7 +5526,7 @@ const DATA={
 "patientInstructionDocs": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/ENA-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-20"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "esr",
@@ -5609,7 +5586,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-08-17",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/SEDIMENTATION-RATE-Lower-Mainland",
 "collect": [
 {
@@ -5641,7 +5618,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/SEDIMENTATION-RATE-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "estradiol",
@@ -5708,7 +5685,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-12-11",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/ESTRADIOL-Lower-Mainland",
 "collect": [
 {
@@ -5738,7 +5715,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/ESTRADIOL-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "ferritin",
@@ -5800,7 +5777,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -5890,7 +5867,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-06-13",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/FIBRINOGEN-Lower-Mainland",
 "collect": [
 {
@@ -5923,7 +5900,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/FIBRINOGEN-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "fit_ll",
@@ -5940,7 +5917,8 @@ const DATA={
 "OB1",
 "OB2",
 "OB3",
-"OCCULT BLOOD X3"
+"OCCULT BLOOD X3",
+"FOBT"
 ],
 "dictIds": [
 "fit"
@@ -5992,8 +5970,8 @@ const DATA={
 "The page says \"2. Refer patient to the nearest LifeLabs Patient Service Centre.\" - Details note only: community nurses hand out FIT kits (local practice, K. Williams 2026-10-11)."
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
-"lastPublished": "2026-09-01",
-"lastChecked": "2026-10-11",
+"lastPublished": "2026-12-14",
+"lastChecked": "2026-12-15",
 "collect": [
 {
 "kind": "swab",
@@ -6105,7 +6083,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-05-08",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/FREE-CALCIUM-Lower-Mainland",
 "collect": [
 {
@@ -6138,7 +6116,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/FREE-CALCIUM-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "free_t3",
@@ -6202,7 +6180,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-01-20",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/FREE-T3-Lower-Mainland",
 "collect": [
 {
@@ -6232,7 +6210,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/FREE-T3-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "free_t4",
@@ -6305,7 +6283,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-01-20",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -6396,7 +6374,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/FSH-Lower-Mainland",
 "collect": [
 {
@@ -6426,7 +6404,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/FSH-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "gc_culture",
@@ -6483,7 +6461,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "swab",
@@ -6587,7 +6565,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -6682,7 +6660,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-10-09",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -6788,7 +6766,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-10-09",
-"lastChecked": "2026-10-20",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/GLUCOSE-FASTING-Lower-Mainland",
 "collect": [
 {
@@ -6814,7 +6792,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/GLUCOSE-FASTING-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-20"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "growth_hormone",
@@ -6880,7 +6858,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/GROWTH-HORMONE-Lower-Mainland",
 "collect": [
 {
@@ -6910,7 +6888,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/GROWTH-HORMONE-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "hbeag",
@@ -6977,7 +6955,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-09-11",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/HEPATITIS-Be-ANTIGEN-Lower-Mainland",
 "collect": [
 {
@@ -7006,7 +6984,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/HEPATITIS-Be-ANTIGEN-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "hbv_viral_load",
@@ -7079,7 +7057,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2025-08-11",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/HEPATITIS-B-VIRAL-LOAD-Lower-Mainland",
 "collect": [
 {
@@ -7116,7 +7094,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/HEPATITIS-B-VIRAL-LOAD-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "hcv_genotype_ll",
@@ -7181,7 +7159,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-07-21",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -7284,7 +7262,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-07-06",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -7410,7 +7388,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-10-09",
-"lastChecked": "2026-10-10",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -7498,7 +7476,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-05-03",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -7594,7 +7572,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-10-08",
-"lastChecked": "2026-10-10",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -7703,7 +7681,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2025-11-18",
-"lastChecked": "2026-10-10",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -7797,7 +7775,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2025-11-18",
-"lastChecked": "2026-10-10",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -7905,7 +7883,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-08-29",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -7961,7 +7939,7 @@ const DATA={
 "printedUrl": "https://tests.lifelabs.com/s/article/HEPATITIS-B-CARRIER-Lower-Mainland",
 "sourceUrl": "https://tests.lifelabs.com/s/article/HEPATITIS-B-CARRIER-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "hep_b_core_ab",
@@ -8034,7 +8012,7 @@ const DATA={
 "ambiguities": [],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2025-11-18",
-"lastChecked": "2026-10-10",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -8130,7 +8108,7 @@ const DATA={
 "ambiguities": [],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2025-11-18",
-"lastChecked": "2026-10-10",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -8226,7 +8204,7 @@ const DATA={
 "ambiguities": [],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2025-11-18",
-"lastChecked": "2026-10-10",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -8341,7 +8319,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2025-11-18",
-"lastChecked": "2026-10-10",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -8462,7 +8440,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2025-11-18",
-"lastChecked": "2026-10-10",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -8565,7 +8543,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-01-16",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "count": 1,
@@ -8686,7 +8664,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-21",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/HEMOCHROMATOSIS-SIBLING-PARENT-Lower-Mainland",
 "collect": [
 {
@@ -8724,7 +8702,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/HEMOCHROMATOSIS-SIBLING-PARENT-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-21"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "hiv_serology",
@@ -8802,7 +8780,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2025-11-06",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -8902,7 +8880,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-03-19",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -8982,7 +8960,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2025-10-03",
-"lastChecked": "2026-10-21",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/HPV---SELF-COLLECTED-SWAB-Lower-Mainland",
 "collect": [
 {
@@ -9009,7 +8987,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/HPV---SELF-COLLECTED-SWAB-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-21"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "hpylori_serology",
@@ -9080,7 +9058,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-09-29",
-"lastChecked": "2026-10-21",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/HELICOBACTER-PYLORI-SEROLOGY-Lower-Mainland",
 "collect": [
 {
@@ -9112,7 +9090,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/HELICOBACTER-PYLORI-SEROLOGY-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-21"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "hpylori_stool_ag",
@@ -9190,7 +9168,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-09-22",
-"lastChecked": "2026-10-21",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/HELICOBACTER-PYLORI-STOOL-AG-Lower-Mainland",
 "collect": [
 {
@@ -9224,7 +9202,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/HELICOBACTER-PYLORI-STOOL-AG-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-21"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "iga",
@@ -9295,7 +9273,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/IGA-Lower-Mainland",
 "collect": [
 {
@@ -9322,7 +9300,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/IGA-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "igg",
@@ -9391,7 +9369,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-08-19",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/IGG-Lower-Mainland",
 "collect": [
 {
@@ -9418,7 +9396,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/IGG-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "igm",
@@ -9487,7 +9465,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/IGM-Lower-Mainland",
 "collect": [
 {
@@ -9514,7 +9492,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/IGM-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "infectious_diarrhea_panel",
@@ -9626,7 +9604,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-06-16",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "swab",
@@ -9730,7 +9708,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-03-04",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/INSULIN-2h-pc-Lower-Mainland",
 "collect": [
 {
@@ -9759,7 +9737,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/INSULIN-2h-pc-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "insulin_fasting",
@@ -9821,7 +9799,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-10-09",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/INSULIN-FASTING-Lower-Mainland",
 "collect": [
 {
@@ -9848,12 +9826,10 @@ const DATA={
 "3. Complete LifeLabs requisition.",
 "4. Ensure Phlebotomist's initials and date and time of collection are also noted on the requisition."
 ],
-"includesDictIds": [
-"glucose_fasting"
-],
+"includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/INSULIN-FASTING-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "insulin_random",
@@ -9912,7 +9888,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2025-02-19",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/INSULIN-RANDOM-Lower-Mainland",
 "collect": [
 {
@@ -9939,7 +9915,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/INSULIN-RANDOM-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "iron",
@@ -10014,7 +9990,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-09-11",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -10105,7 +10081,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-01-23",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/LACTATE-DEHYDROGENASE--LDH--Lower-Mainland",
 "collect": [
 {
@@ -10135,7 +10111,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/LACTATE-DEHYDROGENASE--LDH--Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "ldl_cholesterol",
@@ -10173,7 +10149,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2025-05-14",
-"lastChecked": "2026-10-20",
+"lastChecked": "2026-12-15",
 "collect": [],
 "includesDictIds": [],
 "requisitionNotes": [],
@@ -10185,7 +10161,7 @@ const DATA={
 ],
 "sourceUrl": "https://tests.lifelabs.com/s/article/LDL-CHOLESTEROL-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-20"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-15"
 },
 {
 "id": "lh",
@@ -10248,7 +10224,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/LUTEINIZING-HORMONE--LH--Lower-Mainland",
 "collect": [
 {
@@ -10278,7 +10254,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/LUTEINIZING-HORMONE--LH--Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "lipid_profile_full",
@@ -10357,7 +10333,7 @@ const DATA={
 "ambiguities": [],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-06-19",
-"lastChecked": "2026-10-10",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -10408,7 +10384,7 @@ const DATA={
 "discipline": "Chemistry",
 "methodology": "Atellica CH930 Enzymatic",
 "specimenType": "Blood (Serum)",
-"frequency": "2. Usual collection is trough level. 3. Best time to collect trough is immediately prior to next dose. 4. Second best time is 12-24 hours post medication. 5. Hemolysis is unacceptable.",
+"frequency": "7x per/wk",
 "specimenStability": "",
 "turnaroundTime": "",
 "container": "SST Gold top 5.0 mL",
@@ -10416,7 +10392,11 @@ const DATA={
 "preTestPrep": [
 "1. Indicate on the requisition:",
 "Medication time",
-"Medication date"
+"Medication date",
+"2. Usual collection is trough level.",
+"3. Best time to collect trough is immediately prior to next dose.",
+"4. Second best time is 12-24 hours post medication.",
+"5. Hemolysis is unacceptable."
 ],
 "includes": [],
 "handling": [
@@ -10451,7 +10431,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-15",
 "printedUrl": "https://tests.lifelabs.com/s/article/LITHIUM-Lower-Mainland",
 "collect": [
 {
@@ -10481,7 +10461,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/LITHIUM-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-15"
 },
 {
 "id": "lpa",
@@ -10543,7 +10523,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-10-09",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/LIPOPROTEIN--a--Lower-Mainland",
 "collect": [
 {
@@ -10570,7 +10550,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/LIPOPROTEIN--a--Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "magnesium",
@@ -10633,7 +10613,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -10738,7 +10718,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2025-10-26",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-15",
 "printedUrl": "https://tests.lifelabs.com/s/article/MALARIA-Lower-Mainland",
 "collect": [
 {
@@ -10780,7 +10760,7 @@ const DATA={
 ],
 "sourceUrl": "https://tests.lifelabs.com/s/article/MALARIA-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-15"
 },
 {
 "id": "medical_drug_panel_urine",
@@ -10845,7 +10825,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2025-07-25",
-"lastChecked": "2026-10-27",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/MEDICAL-DRUG-PANEL---URINE-Lower-Mainland",
 "collect": [
 {
@@ -10879,7 +10859,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/MEDICAL-DRUG-PANEL---URINE-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-27"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "nt_probnp",
@@ -11002,7 +10982,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-07-24",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -11105,7 +11085,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-06-30",
-"lastChecked": "2026-10-27",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/OSMOLALITY---URINE-Lower-Mainland",
 "collect": [
 {
@@ -11140,7 +11120,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/OSMOLALITY---URINE-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-27"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "phenobarbital",
@@ -11160,7 +11140,7 @@ const DATA={
 "discipline": "Chemistry",
 "methodology": "Particle-enhanced turbidimetric inhibition immunoassay (PETINIA)",
 "specimenType": "Blood (Serum)",
-"frequency": "2. Best time to collect trough is immediately prior to next dose.",
+"frequency": "7x per/wk",
 "specimenStability": "",
 "turnaroundTime": "",
 "container": "SST Gold top 3.5 mL",
@@ -11168,7 +11148,8 @@ const DATA={
 "preTestPrep": [
 "1. Indicate on the requisition:",
 "Medication time",
-"Medication date"
+"Medication date",
+"2. Best time to collect trough is immediately prior to next dose."
 ],
 "includes": [],
 "handling": [
@@ -11207,7 +11188,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-03-13",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-15",
 "printedUrl": "https://tests.lifelabs.com/s/article/PHENOBARBITAL-Lower-Mainland",
 "collect": [
 {
@@ -11243,7 +11224,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/PHENOBARBITAL-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-15"
 },
 {
 "id": "phenytoin",
@@ -11323,7 +11304,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2025-01-25",
-"lastChecked": "2026-10-20",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/PHENYTOIN-Lower-Mainland",
 "collect": [
 {
@@ -11359,7 +11340,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/PHENYTOIN-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-20"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "phosphorus",
@@ -11423,7 +11404,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-10-09",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -11515,7 +11496,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-10-09",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -11603,7 +11584,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-06-30",
-"lastChecked": "2026-10-27",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/POTASSIUM-URINE-Lower-Mainland",
 "collect": [
 {
@@ -11637,7 +11618,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/POTASSIUM-URINE-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-27"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "progesterone",
@@ -11702,7 +11683,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/PROGESTERONE-Lower-Mainland",
 "collect": [
 {
@@ -11732,7 +11713,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/PROGESTERONE-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "prolactin",
@@ -11796,7 +11777,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/PROLACTIN-Lower-Mainland",
 "collect": [
 {
@@ -11826,7 +11807,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/PROLACTIN-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "protein_total",
@@ -11888,7 +11869,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-10-09",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/PROTEIN-TOTAL-Lower-Mainland",
 "collect": [
 {
@@ -11918,7 +11899,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/PROTEIN-TOTAL-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "protein_urine",
@@ -11979,7 +11960,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-06-30",
-"lastChecked": "2026-10-27",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/PROTEIN-URINE-Lower-Mainland",
 "collect": [
 {
@@ -12014,7 +11995,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/PROTEIN-URINE-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-27"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "prothrombin_time",
@@ -12080,7 +12061,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2025-11-24",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -12176,7 +12157,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -12268,7 +12249,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -12384,7 +12365,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2025-07-24",
-"lastChecked": "2026-10-10",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -12483,7 +12464,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/RHEUMATOID-FACTOR-Lower-Mainland",
 "collect": [
 {
@@ -12513,7 +12494,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/RHEUMATOID-FACTOR-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "shbg",
@@ -12588,7 +12569,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/SEX-HORMONE-BINDING-GLOBULIN-Lower-Mainland",
 "collect": [
 {
@@ -12618,7 +12599,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/SEX-HORMONE-BINDING-GLOBULIN-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "sodium",
@@ -12681,7 +12662,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-10-09",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -12769,7 +12750,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-06-30",
-"lastChecked": "2026-10-27",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/SODIUM-URINE-Lower-Mainland",
 "collect": [
 {
@@ -12803,7 +12784,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/SODIUM-URINE-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-27"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "syphilis_screen",
@@ -12877,7 +12858,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-15",
 "collect": [
 {
 "kind": "blood",
@@ -12899,7 +12880,12 @@ const DATA={
 "noShare": false,
 "bag": "BCCDC Biohazard specimen transport bag",
 "temp": "Refrigerated (2-8°C)",
-"destGroup": "PHL"
+"destGroup": "PHL",
+"cardNotesBy": {
+"syphilis": [
+"Perinatal screen: serum preferred, SST accepted (BCCDC Syphilis Serology (Perinatal), Nov 2 2026)"
+]
+}
 }
 ],
 "requisitionNotes": [
@@ -12977,7 +12963,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/TESTOSTERONE-Lower-Mainland",
 "collect": [
 {
@@ -13006,7 +12992,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/TESTOSTERONE-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "tg_ab",
@@ -13070,7 +13056,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/THYROGLOBULIN-ANTIBODIES-Lower-Mainland",
 "collect": [
 {
@@ -13102,7 +13088,7 @@ const DATA={
 ],
 "sourceUrl": "https://tests.lifelabs.com/s/article/THYROGLOBULIN-ANTIBODIES-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "theophylline",
@@ -13121,7 +13107,7 @@ const DATA={
 "discipline": "Chemistry",
 "methodology": "Immunoassay, Enzymatic",
 "specimenType": "Blood (Serum)",
-"frequency": "2. Best time to collect trough is immediately prior to next dose.",
+"frequency": "",
 "specimenStability": "",
 "turnaroundTime": "",
 "container": "SST Gold top 3.5 mL",
@@ -13129,7 +13115,8 @@ const DATA={
 "preTestPrep": [
 "1. Indicate on the requisition:",
 "Medication time",
-"Medication date"
+"Medication date",
+"2. Best time to collect trough is immediately prior to next dose."
 ],
 "includes": [],
 "handling": [
@@ -13168,7 +13155,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-03-06",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-15",
 "printedUrl": "https://tests.lifelabs.com/s/article/THEOPHYLLINE-Lower-Mainland",
 "collect": [
 {
@@ -13204,7 +13191,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/THEOPHYLLINE-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-15"
 },
 {
 "id": "thyroglobulin",
@@ -13267,7 +13254,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/THYROGLOBULIN-Lower-Mainland",
 "collect": [
 {
@@ -13297,7 +13284,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/THYROGLOBULIN-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "tpo_ab",
@@ -13370,7 +13357,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/THYROID-PEROXIDASE-ANTIBODY-Lower-Mainland",
 "collect": [
 {
@@ -13400,73 +13387,97 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/THYROID-PEROXIDASE-ANTIBODY-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
-"id": "trich_self_vag",
-"title": "TRICHOMONAS SELF COLLECTED VAGINAL SWAB",
-"name": "Trichomonas (self-collected vaginal swab)",
 "region": "Lower Mainland",
-"aka": [
-"TRICHOMONAS NAAT SELF-COLLECTED",
-"TRICHOMONAS SELF COLLECTED VAGINAL SWAB"
-],
-"dictIds": [
-"trich"
-],
 "discipline": "Microbiology",
 "methodology": "",
-"specimenType": "Swab",
 "frequency": "7x per/wk",
 "specimenStability": "",
 "turnaroundTime": "",
-"container": "",
 "collectionVolume": "",
-"preTestPrep": [
-"Note: swabs are not available for pick-up at LifeLabs Patient Service Centres.",
-"1. Provide patient with:",
-"Completed requisition for CHLAMYDIA, GONORRHEA and/or TRICHOMONAS SELF COLLECTION",
-"Aptima Multitest swab for Patient Self Collection",
-"Self-Collected Vaginal Swab - for CTGC or Trichomonas Testing Aptima Multitest Swab.",
-"2. Ensure swab is labelled appropriately with:",
-"Full name of patient",
-"DOB and Medical Health Number",
-"Test name",
-"Date of collection",
-"3. Package specimen in specimen transport bag.",
-"4. Seal bag.",
-"5. Place folded requisition in sleeve of bag."
-],
 "includes": [],
-"handling": [],
-"labelling": [],
-"storageTemp": "Refrigerate or Room Temperature",
+"labelling": [
+"Label the specimen and requisition with the following information:",
+"Patient's full name (first and last name)",
+"Date of birth or Personal Health Number (PHN)",
+"Specific anatomic site",
+"Date and time of collection",
+"The following specimen labelling errors will result in specimen rejection:",
+"Specimen is received unlabeled, incompletely labeled, or illegibly labeled.",
+"The identifiers on the specimen label do not match the identifiers on the accompanying requisition."
+],
 "form": "",
 "performingLab": "",
-"additionalInfo": [],
 "reflex": "",
-"patientInstructionDocs": [
-"Self-Collected Vaginal Swab - for CTGC or Trichomonas Testing Aptima Multitest Swab"
-],
-"patientPrep": [
-"Self-Collected Vaginal Swab - for CTGC or Trichomonas Testing Aptima Multitest Swab."
-],
 "stability": [],
 "orderNotes": [],
+"patientPrep": [],
+"source": "LifeLabs Lab Test Information (Lower Mainland)",
+"lastPublished": "2026-11-02",
+"lastChecked": "2026-12-14",
+"includesDictIds": [],
+"requisitionNotes": [
+"Provide patient with a completed requisition"
+],
+"id": "trichomonas",
+"title": "TRICHOMONAS",
+"name": "Trichomonas",
+"aka": [
+"TRICHOMONAS",
+"TRICHOMONAS SWAB",
+"TRICHOMONAS URETHRA SWAB",
+"TRICHOMONAS VAGINALIS APTIMA SWAB",
+"TRICHOMONAS VAGINALIS NAAT"
+],
+"dictIds": [
+"trich_cervix",
+"trich_vaginal",
+"trich_urethra"
+],
+"specimenType": "Swab",
+"container": "Swab (Aptima)",
+"preTestPrep": [
+"Trichomonas can be requested on Male or Female Aptima swabs:",
+"Acceptable specimens are Aptima swabs from the following sites:",
+"Cervix",
+"Urethra",
+"Vagina",
+"Testing can also be performed from Male or Female urine",
+"See:",
+"Urine Trichomonas",
+"Provide patient with a completed requisition",
+"Note: Trichomonas cannot be tested on a COPAN swab."
+],
+"handling": [
+"Label the Aptima swab with:",
+"Full name of patient",
+"One other unique patient identifier (i.e. DOB and/or Medical Health Number)",
+"Test name & Source/Site",
+"Date of collection",
+"Package specimen in specimen transport bag.",
+"Seal bag.",
+"Place folded requisition in sleeve of bag."
+],
+"storageTemp": "Refrigerate or Room Temperature",
+"additionalInfo": [
+"Microbiology Swabs",
+"Trichomonas Collection Instructions"
+],
+"patientInstructionDocs": [],
 "ambiguities": [
 "Performing laboratory not named.",
-"Note: swabs are not available for pick-up at LifeLabs Patient Service Centres.",
-"The D2350 \"Trichomonas testing\" box names no site; urine Trichomonas (CT/GC urine cup) stays on its own scanner test (Urine Trichomonas).",
-"Container is not in a Container field: Pre-Test Preparation names \"Aptima Multitest swab for Patient Self Collection\"."
+"The page names \"Swab (Aptima)\" only. Per-site steps and devices: LifeLabs Trichomonas Collection Instructions (Doc#57718 Ver 2.0) - Vagina: small swab with pink shaft; Cervix: large white-shaft cleaning swab (discard) + small blue-shaft swab; Urethra: small blue-shaft swab (white-shaft swab discarded). Card pictures: Aptima Unisex swab (cervix, urethra), Aptima Multitest swab (vagina, pink shaft) - K. Williams 2026-12-14.",
+"Storage: this page \"Refrigerate or Room Temperature\"; Doc#57718: \"Store swabs at room temperature.\" The page wins (K. Williams 2026-12-14).",
+"Doc#57718 also lists Urine: see TRICHOMONAS URINE (own scanner test).",
+"Requisition wording that names no site (\"TRICHOMONAS\", the D2350 \"Trichomonas testing\" box) - the Confirm tests screen asks for the site (urine / cervix / vaginal / urethral)."
 ],
-"source": "LifeLabs Lab Test Information (Lower Mainland)",
-"lastPublished": "2026-03-31",
-"lastChecked": "2026-10-21",
-"printedUrl": "https://tests.lifelabs.com/s/article/TRICHOMONAS-SELF-COLLECTED-VAGINAL-SWAB-Lower-Mainland",
+"fetchedUrl": "https://tests.lifelabs.com/s/article/TRICHOMONAS-Lower-Mainland",
 "collect": [
 {
 "kind": "swab",
-"container": "Aptima Multitest swab for Patient Self Collection",
+"container": "Swab (Aptima)",
 "count": 1,
 "centrifuge": null,
 "clotMinutes": null,
@@ -13477,20 +13488,203 @@ const DATA={
 "destination": "",
 "form": "",
 "tests": "",
-"notes": [],
+"notes": [
+"Acceptable specimens are Aptima swabs from the following sites:",
+"Cervix",
+"Urethra",
+"Vagina",
+"Note: Trichomonas cannot be tested on a COPAN swab.",
+"Label the Aptima swab with:",
+"Full name of patient",
+"One other unique patient identifier (i.e. DOB and/or Medical Health Number)",
+"Test name & Source/Site",
+"Date of collection"
+],
 "noShare": true,
 "destGroup": "",
 "bag": "specimen transport bag",
-"temp": "Refrigerate or Room Temperature"
+"temp": "Refrigerate or Room Temperature",
+"cardLinesBy": {
+"trich_vaginal": [
+"Insert the pink swab into the vagina 3-5 cm past the introitus and rotate gently for 10-30 seconds, touching the vaginal walls, to collect the specimen",
+"Remove the cap from the transport tube",
+"Place the pink swab into the tube",
+"Break the shaft at the scored line and discard the top portion; recap the tube"
+],
+"trich_cervix": [
+"Use the white swab to remove excess cervical mucus, then discard",
+"Insert the blue swab into the cervical canal and rotate gently for 10-30 seconds to collect the specimen",
+"Remove the cap from the transport tube",
+"Place the blue swab into the tube",
+"Break the shaft at the scored line and discard the top portion; recap the tube"
+],
+"trich_urethra": [
+"Insert the blue swab 2-4 cm into the urethra, rotating gently, to collect the specimen",
+"Remove the cap from the transport tube",
+"Place the blue shaft swab into the tube",
+"Break shaft at the scored line and discard the top portion; recap the tube"
+]
+},
+"cardNotesBy": {
+"trich_vaginal": [
+"Swab may be self-collected (in a clinical setting) by patient."
+],
+"trich_cervix": [
+"If a specimen for Pap testing is being collected at the same time, collect the NAAT specimen before the Pap specimen."
+],
+"trich_urethra": [
+"Patient should not have urinated for at least 1 hour before specimen collection."
+]
+},
+"cardDocs": [
+{
+"text": "Trichomonas Collection Instructions",
+"url": "https://lifelabs.azureedge.net/lifelabs-wp-cdn/2020/02/Trichomonas-Collection-Instructions-LifeLabs-BC.pdf",
+"doc": "LifeLabs Doc#57718 Ver 2.0"
 }
 ],
-"requisitionNotes": [
-"Completed requisition for CHLAMYDIA, GONORRHEA and/or TRICHOMONAS SELF COLLECTION"
+"imgBy": {
+"trich_cervix": [
+"aptima_unisex_swab",
+"Aptima Unisex swab"
 ],
-"includesDictIds": [],
-"sourceUrl": "https://tests.lifelabs.com/s/article/TRICHOMONAS-SELF-COLLECTED-VAGINAL-SWAB-Lower-Mainland",
+"trich_urethra": [
+"aptima_unisex_swab",
+"Aptima Unisex swab"
+],
+"trich_vaginal": [
+"aptima_multitest_swab",
+"Aptima Multitest swab (pink shaft)"
+]
+}
+}
+],
+"perDictId": true,
+"sourceUrl": "https://tests.lifelabs.com/s/article/TRICHOMONAS-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-21"
+"sourceUrlNote": "URL of the LifeLabs directory page, opened and read on 2026-12-14"
+},
+{
+"region": "Lower Mainland",
+"discipline": "Microbiology",
+"methodology": "",
+"frequency": "7x per/wk",
+"specimenStability": "",
+"turnaroundTime": "",
+"collectionVolume": "",
+"includes": [],
+"labelling": [],
+"form": "",
+"performingLab": "",
+"reflex": "",
+"stability": [],
+"orderNotes": [],
+"patientPrep": [],
+"source": "LifeLabs Lab Test Information (Lower Mainland)",
+"lastPublished": "2026-11-02",
+"lastChecked": "2026-12-14",
+"includesDictIds": [],
+"requisitionNotes": [],
+"id": "trichomonas_urine",
+"title": "TRICHOMONAS URINE",
+"name": "Trichomonas urine",
+"aka": [
+"TRICHOMONAS VAGINALIS URINE",
+"TRICHOMONAS VAGINALIS NAAT URINE",
+"URINE TRICHOMONAS"
+],
+"dictIds": [
+"urine_trich"
+],
+"specimenType": "Urine (Random)",
+"container": "Sterile Urine Container",
+"preTestPrep": [
+"Urine Trichomonas can be requested on Males or Females",
+"Acceptable specimen: 20 - 30 mLs first void urine",
+"Patient must not have voided within the last hour.",
+"Provide patient with:",
+"Sterile urine container",
+"Patient Collection Instructions for Urine Trichomonas, Chlamydia and GC",
+"Specimen transport bag.",
+"Review the collection procedure with the patient.",
+"Draw the 30 mL maximum collection level on the container.",
+"Note: specimen collections should not exceed 30 mL. If >60 mL is collected, ask the patient to wait 1 hour and recollect the specimen.",
+"Specimens submitted in patient's own container:",
+"These specimens will not be processed.",
+"Provide patient with a sterile urine container(s) and applicable specimen collection instructions.",
+"If C&S Urine is also required a second midstream urine specimen must be collected.",
+"Mark the C&S Urine container #2.",
+"Review with patient that container #1 marked at 30 mL is for a first void collection. Container #2 is for a midstream collection.",
+"Provide the patient with:",
+"C&S URINE INSTRUCTIONS",
+"Sterile urine container - Marked as #2",
+"Specimen transport bag."
+],
+"handling": [
+"Specimens submitted in patient's own container:",
+"These specimens will not be processed.",
+"Provide patient with a sterile urine container(s) and applicable specimen collection instructions."
+],
+"storageTemp": "Refrigerated (2-8°C)",
+"additionalInfo": [
+"Microbiology Swab and Collection Containers",
+"Trichomonas Collection Instructions"
+],
+"patientInstructionDocs": [
+"Patient Collection Instructions for Urine Chlamydia-Neisseria Gonorhoeae - English",
+"Patient Collection Instructions for Urine Chlamydia-Neisseria Gonorhoeae - Chinese",
+"Patient Collection Instructions for Urine Chlamydia-Neisseria Gonorhoeae - French",
+"Patient Collection Instructions for Urine Chlamydia-Neisseria Gonorhoeae - Korean",
+"Patient Collection Instructions for Urine Chlamydia-Neisseria Gonorhoeae - Persian/Farsi",
+"Patient Collection Instructions for Urine Chlamydia-Neisseria Gonorhoeae - Punjabi"
+],
+"ambiguities": [
+"The page names no requisition form, no performing laboratory and no turnaround time.",
+"Volume: the page says \"20 - 30 mLs first void urine\" and also \"Draw the 30 mL maximum collection level on the container\"; LifeLabs Doc#31847 says \"Collect the first 20-30 mL of voided urine (NOT midstream)\".",
+"The page's patient instruction links are titled \"Urine Chlamydia-Neisseria Gonorhoeae\" (page wording), while its Pre-Test Preparation names \"Patient Collection Instructions for Urine Trichomonas, Chlamydia and GC\".",
+"LifeLabs Doc#57718 (Trichomonas Collection Instructions): \"Store urines refrigerated.\" \"Urine specimens received at the lab greater than one day after collection will be rejected.\" (shown on the card)."
+],
+"fetchedUrl": "https://tests.lifelabs.com/s/article/TRICHOMONAS-URINE-Lower-Mainland",
+"collect": [
+{
+"kind": "urine",
+"container": "Sterile Urine Container",
+"count": 1,
+"centrifuge": null,
+"clotMinutes": null,
+"rcf": null,
+"spinMinutes": null,
+"volume": "20 - 30 mLs first void urine",
+"volumeMl": null,
+"destination": "",
+"form": "",
+"tests": "",
+"notes": [
+"Patient must not have voided within the last hour.",
+"Draw the 30 mL maximum collection level on the container.",
+"Note: specimen collections should not exceed 30 mL. If >60 mL is collected, ask the patient to wait 1 hour and recollect the specimen."
+],
+"noShare": true,
+"destGroup": "",
+"bag": "specimen transport bag",
+"temp": "Refrigerated (2-8°C)",
+"cardNotesBy": {
+"urine_trich": [
+"Urine specimens received at the lab greater than one day after collection will be rejected."
+]
+},
+"cardDocs": [
+{
+"text": "Trichomonas Collection Instructions",
+"url": "https://lifelabs.azureedge.net/lifelabs-wp-cdn/2020/02/Trichomonas-Collection-Instructions-LifeLabs-BC.pdf",
+"doc": "LifeLabs Doc#57718 Ver 2.0"
+}
+]
+}
+],
+"sourceUrl": "https://tests.lifelabs.com/s/article/TRICHOMONAS-URINE-Lower-Mainland",
+"sourceUrlVerified": true,
+"sourceUrlNote": "URL of the LifeLabs directory page, opened and read on 2026-12-14"
 },
 {
 "id": "tsh",
@@ -13561,7 +13755,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-10-09",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -13679,7 +13873,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-08-09",
-"lastChecked": "2026-10-20",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/TISSUE-TRANSGLUTAMINASE-IgA-Lower-Mainland",
 "collect": [
 {
@@ -13710,7 +13904,7 @@ const DATA={
 "patientInstructionDocs": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/TISSUE-TRANSGLUTAMINASE-IgA-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-20"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "urea",
@@ -13775,7 +13969,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-10-09",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -13868,7 +14062,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-12-11",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/URIC-ACID-Lower-Mainland",
 "collect": [
 {
@@ -13898,7 +14092,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/URIC-ACID-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "uric_acid_urine",
@@ -13960,7 +14154,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-06-30",
-"lastChecked": "2026-10-27",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/URIC-ACID-URINE-Lower-Mainland",
 "collect": [
 {
@@ -13995,7 +14189,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/URIC-ACID-URINE-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-27"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "urine_macroscopic",
@@ -14029,23 +14223,14 @@ const DATA={
 "container": "Urine Cup",
 "collectionVolume": "",
 "preTestPrep": [
-"1. As per the MSP Requirement Guidelines by Topic: Urological System",
-"Exemptions:",
-"Catheter or bagged specimen or suprapubic aspiration",
-"Patient is",
-"Non-MSP patients",
-"2. Complete the LifeLabs Laboratory Requisition.",
-"3. In the URINE TESTS section on the requisition, mark the appropriate box.",
-"4. Provide written clinical information for the following requests:",
-"Macroscopic > Microscopic if dipstick positive",
-"Macroscopic >Urine Culture if pyria or nitriate present",
-"Macroscopic (dipstick) AND Microscopic is marked",
-"5. Label container with:",
+"Complete the LifeLabs Laboratory Requisition.",
+"In the URINE TESTS section on the requisition, mark the appropriate box.",
+"Label container with:",
 "full name of patient",
 "one other unique patient identifier (i.e. DOB and/or Medical Health Number)",
 "test name",
-"6. Provide patient with mid-stream (C&S) urine specimen collection instructions.",
-"7. Do not collect specimen during menses."
+"Provide patient with mid-stream (C&S) urine specimen collection instructions.",
+"Do not collect specimen during menses."
 ],
 "includes": [],
 "handling": [
@@ -14091,8 +14276,8 @@ const DATA={
 "Mapped from \"Urinalysis: Macroscopic -> Urine Culture if pyuria/nitrite\" together with C&S URINE IF INDICATED (the culture part)."
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
-"lastPublished": "2026-06-30",
-"lastChecked": "2026-10-11",
+"lastPublished": "2026-11-02",
+"lastChecked": "2026-12-15",
 "collect": [
 {
 "kind": "urine",
@@ -14156,23 +14341,14 @@ const DATA={
 "container": "Urine Cup",
 "collectionVolume": "8 mL",
 "preTestPrep": [
-"1. As per the MSP Requirement Guidelines by Topic: Urological System",
-"Exemptions:",
-"Catheter or bagged specimen or suprapubic aspiration",
-"Patient is",
-"Non-MSP patients",
-"2. Complete the LifeLabs Laboratory Requisition.",
-"3. In the URINE TESTS section on the requisition, mark the appropriate box.",
-"4. Provide written clinical information for the following requests:",
-"Macroscopic > Microscopic if dipstick positive",
-"Macroscopic >Urine Culture if pyria or nitriate present",
-"Macroscopic (dipstick) AND Microscopic is marked",
-"5. Label container with:",
+"Complete the LifeLabs Laboratory Requisition.",
+"In the URINE TESTS section on the requisition, mark the appropriate box.",
+"Label container with:",
 "full name of patient",
 "one other unique patient identifier (i.e. DOB and/or Medical Health Number)",
 "test name",
-"6. Provide patient with mid-stream (C&S) urine specimen collection instructions.",
-"7. Do not collect specimen during menses."
+"Provide patient with mid-stream (C&S) urine specimen collection instructions.",
+"Do not collect specimen during menses."
 ],
 "includes": [],
 "handling": [
@@ -14197,7 +14373,7 @@ const DATA={
 "additionalInfo": [
 "Note: if unable to meet criteria, refer patient to the nearest LifeLabs Patient Service Centre with a completed lab requisition."
 ],
-"reflex": "intRlab auto-orders a Urine Macroscopic.",
+"reflex": "A Urine Macroscopic will be added.",
 "patientInstructionDocs": [
 "Urine C&S Collection Instructions - Arabic",
 "Urine C&S Collection Instructions - Chinese",
@@ -14222,12 +14398,11 @@ const DATA={
 ],
 "orderNotes": [],
 "ambiguities": [
-"MSP exemptions list contains an incomplete item \"Patient is\" (text cut off in the export).",
 "Unclear whether \"Macroscopic > Urine Culture if pyuria/nitrite\" orders are fully covered by this entry (culture collection not described); the scanner's \"Urine culture\" test is NOT linked to this entry."
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
-"lastPublished": "2026-06-30",
-"lastChecked": "2026-10-10",
+"lastPublished": "2026-11-02",
+"lastChecked": "2026-12-15",
 "collect": [
 {
 "kind": "urine",
@@ -14287,23 +14462,14 @@ const DATA={
 "container": "Urine Cup",
 "collectionVolume": "8 mL",
 "preTestPrep": [
-"1. As per the MSP Requirement Guidelines by Topic: Urological System",
-"Exemptions:",
-"Catheter or bagged specimen or suprapubic aspiration",
-"Patient is",
-"Non-MSP patients",
-"2. Complete the LifeLabs Laboratory Requisition.",
-"3. In the URINE TESTS section on the requisition, mark the appropriate box.",
-"4. Provide written clinical information for the following requests:",
-"Macroscopic > Microscopic if dipstick positive",
-"Macroscopic >Urine Culture if pyria or nitriate present",
-"Macroscopic (dipstick) AND Microscopic is marked",
-"5. Label container with:",
+"Complete the LifeLabs Laboratory Requisition.",
+"In the URINE TESTS section on the requisition, mark the appropriate box.",
+"Label container with:",
 "full name of patient",
 "one other unique patient identifier (i.e. DOB and/or Medical Health Number)",
 "test name",
-"6. Provide patient with mid-stream (C&S) urine specimen collection instructions and a towelette.",
-"7. Do not collect specimen during menses."
+"Provide patient with mid-stream (C&S) urine specimen collection instructions.",
+"Do not collect specimen during menses."
 ],
 "includes": [],
 "handling": [
@@ -14348,8 +14514,8 @@ const DATA={
 "Handling: \"Do not aliquot specimen.\" The C&S URINE pages describe a boric acid pour-off (lab-side under local practice: community sends the cup)."
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
-"lastPublished": "2026-06-30",
-"lastChecked": "2026-10-11",
+"lastPublished": "2026-11-02",
+"lastChecked": "2026-12-15",
 "collect": [
 {
 "kind": "urine",
@@ -14438,7 +14604,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2026-06-30",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "urine",
@@ -14532,7 +14698,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -14629,7 +14795,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2024-12-10",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/VITAMIN-A-Lower-Mainland",
 "collect": [
 {
@@ -14671,7 +14837,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/VITAMIN-A-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "vitamin_b12",
@@ -14729,7 +14895,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-11",
+"lastChecked": "2026-12-14",
 "collect": [
 {
 "kind": "blood",
@@ -14825,7 +14991,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2023-11-29",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/1-25-DIHYDROXY-VITAMIN-D-Lower-Mainland",
 "collect": [
 {
@@ -14863,7 +15029,7 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/1-25-DIHYDROXY-VITAMIN-D-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
 },
 {
 "id": "vitamin_e",
@@ -14937,7 +15103,7 @@ const DATA={
 ],
 "source": "LifeLabs Lab Test Information (Lower Mainland)",
 "lastPublished": "2025-10-08",
-"lastChecked": "2026-10-13",
+"lastChecked": "2026-12-14",
 "printedUrl": "https://tests.lifelabs.com/s/article/VITAMIN-E-Lower-Mainland",
 "collect": [
 {
@@ -14979,9 +15145,131 @@ const DATA={
 "includesDictIds": [],
 "sourceUrl": "https://tests.lifelabs.com/s/article/VITAMIN-E-Lower-Mainland",
 "sourceUrlVerified": true,
-"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-10-13"
+"sourceUrlNote": "URL printed on the LifeLabs page PDF; last checked 2026-12-14"
+}
+],
+"copyEdits": {
+"_about": "Copy-edits (v3.9.12, K. Williams 2026-12-16). Explicit, reviewable list of display corrections. The source text in collection-src/entries/*.json and guide_data.js is NOT changed; js/plan_view.js shows 'corrected' instead of 'original' on the card. tools/build_collection_data.py validates every item on each build and reports a faithfulness problem (build fails) if a rule is broken. Rules: (1) 'original' must occur verbatim (whitespace-normalised) in the named source text (collection-src/<source>). (2) kind 'language' (proofreading): 'corrected' may differ from 'original' only by punctuation, spacing, capitalisation, an obvious spelling fix (one word, edit distance <= 2, same first letter), or an added conjunction (and/or/but; a '/' may become 'or'/'and'); numbers must be identical and word order kept. (3) kind 'approved_wording': a wording change Kimberley approved, allowed only for the exact pairs listed in APPROVED_WORDING in the build script (currently the storage wording), and shown only on the card face ('scope': 'face'); Details keep the source wording. (4) 'scope' 'face' = card face only, 'details' = Details only, 'both' = card face and Details.",
+"edits": [
+{
+"id": "hp1",
+"kind": "language",
+"entry": "hpylori_stool_ag",
+"source": "pdf-text/hpylori_stool_ag.txt",
+"scope": "both",
+"original": "instruct patient to refrigerate the specimen bring it to the lab within 12 hours of collection.",
+"corrected": "Instruct patient to refrigerate the specimen and bring it to the lab within 12 hours of collection.",
+"reason": "missing conjunction 'and' between the two instructions; sentence starts with a lowercase letter"
+},
+{
+"id": "hp2",
+"kind": "language",
+"entry": "hpylori_stool_ag",
+"source": "pdf-text/hpylori_stool_ag.txt",
+"scope": "both",
+"original": "ensure the patient is aware of the medication requirements.",
+"corrected": "Ensure the patient is aware of the medication requirements.",
+"reason": "sentence starts with a lowercase letter"
+},
+{
+"id": "hp3",
+"kind": "language",
+"entry": "hpylori_stool_ag",
+"source": "pdf-text/hpylori_stool_ag.txt",
+"scope": "both",
+"original": "specimen cannot be shared/split with any other stool sample.",
+"corrected": "specimen cannot be shared or split with any other stool sample.",
+"reason": "slash replaced by the conjunction 'or'"
+},
+{
+"id": "hp4",
+"kind": "language",
+"entry": "hpylori_stool_ag",
+"source": "guides/ll_doc52608.txt",
+"scope": "face",
+"original": "discuss this with your doctor",
+"corrected": "Discuss this with your doctor",
+"reason": "shown on the card as a new sentence after the medication list; capital D"
+},
+{
+"id": "hp5",
+"kind": "language",
+"entry": "hpylori_stool_ag",
+"source": "pdf-text/hpylori_stool_ag.txt",
+"scope": "details",
+"original": "1. Specimen containers must be labelled with full name of patient and one other unique patient identifier (i.e.",
+"corrected": "1. Specimen containers must be labelled with full name of patient and one other unique patient identifier (i.e. DOB and/or Medical Health Number) & test name.",
+"joinNext": "DOB and/or Medical Health Number) & test name.",
+"reason": "one sentence split across two list items by a source line break; rejoined (spacing only)"
+},
+{
+"id": "hp6",
+"kind": "language",
+"entry": "hpylori_stool_ag",
+"source": "pdf-text/hpylori_stool_ag.txt",
+"scope": "details",
+"original": "3. If unable to meet criteria, refer patient to the nearest LifeLabs Patient Service Centre with a completed",
+"corrected": "3. If unable to meet criteria, refer patient to the nearest LifeLabs Patient Service Centre with a completed requisition.",
+"joinNext": "requisition.",
+"reason": "one sentence split across two list items by a source line break; rejoined (spacing only)"
+}
+],
+"displayRules": [
+{
+"id": "hp_tail_separator",
+"kind": "language",
+"entry": "hpylori_stool_ag",
+"scope": "face",
+"original": "(1 day) - Discuss this with your doctor.",
+"corrected": "(1 day). Discuss this with your doctor.",
+"reason": "stray hyphen used as a separator before a new sentence; replaced by a full stop (the hyphen is added by the app between the medication list and the patient-sheet sentence, so the pair is checked against the rendered card, not a source file)"
+},
+{
+"id": "hp_time_limit_label",
+"kind": "language",
+"entry": "hpylori_stool_ag",
+"scope": "face",
+"original": "time limit: ",
+"corrected": "Time limit: ",
+"reason": "app label starts with a lowercase letter (capitalisation only)"
+}
+],
+"storageWording": {
+"_about": "v3.9.12 (approved by K. Williams 2026-12-16): card-face storage shown consistently in the blood-card handling-line style, plain words, no numeric ranges. Applied by js/plan_view.js to the storage/handling line on the card face only; Details keep the exact source wording. Each item is an approved_wording copy-edit.",
+"items": [
+{
+"id": "st1",
+"kind": "approved_wording",
+"scope": "face",
+"original": "Room temp (2–30 °C)",
+"corrected": "Refrigerate or room temperature",
+"sourcePhrase": "room temperature (2°- 30°C)",
+"source": "elab/chlamydia_trachomatis_neisseria_gonorrhoeae.txt",
+"reason": "2 °C is fridge temperature, so 'room temp' is misleading; range removed from the card face"
+},
+{
+"id": "st2",
+"kind": "approved_wording",
+"scope": "face",
+"original": "Fridge or room temp",
+"corrected": "Refrigerate or room temperature",
+"sourcePhrase": "Refrigerate or Room Temperature",
+"source": "entries/ct_gc_trich_self_vag.json",
+"reason": "same wording as the source and the blood-card style"
+},
+{
+"id": "st3",
+"kind": "approved_wording",
+"scope": "face",
+"original": "Room temp",
+"corrected": "Room temperature",
+"sourcePhrase": "Room Temperature",
+"source": "entries/prothrombin_time.json",
+"reason": "abbreviation written out, consistent with 'Refrigerate or room temperature'"
 }
 ]
+}
+}
 };
 if(typeof module!=='undefined'&&module.exports)module.exports=DATA;else root.CollectionData=DATA;
 })(typeof self!=='undefined'?self:this);

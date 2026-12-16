@@ -12,3 +12,5 @@ Illustration use (t228d, 2026-10-21; published in v3.8.14): `copan_blue_cap_swab
 it is the COPAN Amies swab) was previously unassigned. It is now shown on ONE card only, the D2350 'Vaginitis - initial (BV & yeast)' card
 (local rule `bv_yeast_copan_red`, alt text "COPAN blue-top Amies swab"). No other card (GC culture, throat, wound, nose, sputum, vaginal C&S)
 uses it.
+
+Illustration use (t305/t306, 2026-10-27; draft, not published): bacterial C&S cards (C&S nose, C&S wound, C&S throat) show the existing `copan_blue_cap_swab_medium.webp` via `thumbOf` id allowlist (alt "COPAN blue-top Amies swab"), same drawing BV/yeast already uses via kitRule `bv_yeast_copan_red`. Kimberley's Mini Culturettes photo (`copan_gel_amies_single_plastic.webp` if present) is **not** mapped to any card. Not used on HPV FLOQ, Aptima, or GC eSwab. Practice: Copan Gel Amies (blue top) for bacterial cultures; LifeLabs nose/wound pages say Liquid Amies — clarification pending LifeLabs.

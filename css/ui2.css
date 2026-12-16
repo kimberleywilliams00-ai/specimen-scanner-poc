@@ -257,3 +257,32 @@ details.minor{margin-top:14px;text-align:center}details.minor summary{font-size:
 .photo .shrow .lib{justify-content:flex-start;text-align:left}.photo .shrow .man{justify-content:flex-end;text-align:right}
 .photo .shut{justify-self:center}
 @media (max-width:359px){header .privacy{font-size:11px;text-align:right;max-width:110px;line-height:1.2}} /* turn 52: header fits at 320px */
+
+/* v3.9.0: catalogue freshness (js/verification.js) - quiet grey date, amber stale note (red stays for 'Redirect to LifeLabs'), */
+.tc-ver{margin:6px 0 0 36px}.tcard>.tc-ver,.tl-body>.tc-ver{margin-left:0}
+.tv-date{font-size:12.5px;color:#6b7280;line-height:1.3}
+.tv-stale{background:var(--ambbg);border:1px solid var(--ambln);color:var(--amb);border-radius:8px;padding:5px 9px;margin:5px 0 0;font-size:13.5px;font-weight:600;line-height:1.3}
+
+
+/* v3.9.1: ONE plan-level 'Flag a discrepancy' button (understated) + in-app 2-step tick lists */
+.flagbar{margin:6px 2px 6px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.flagbar-t{font-size:14px;color:#5b6068}
+.flagbtn{border:1px solid #c9ced6;background:#fff;color:var(--b);font-size:14px;font-weight:600;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.flagov{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.flagpanel{max-width:640px;margin:0 auto;padding:14px 14px calc(14px + env(safe-area-inset-bottom));min-height:100%;display:flex;flex-direction:column;box-sizing:border-box}
+.fl-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.fl-top .stephead{margin-bottom:10px}
+.fl-x{border:0;background:none;color:var(--b);font-size:15px;font-weight:600;padding:10px 4px;min-height:44px;cursor:pointer}
+.fl-list{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+.fl-row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;font-size:16px;line-height:1.3;cursor:pointer}
+.fl-row input{width:24px;height:24px;flex:none;accent-color:#0b2a4a;margin:0}
+.fl-bar{position:sticky;bottom:0;margin-top:auto;background:linear-gradient(#f4f5f700,var(--bg) 18%);padding:12px 0 2px}
+.fl-note{font-size:14px;color:var(--ink);font-weight:600;margin:0 2px 6px;line-height:1.35}
+.fl-count{font-size:13px;color:#5b6068;margin:0 2px 8px}
+.fl-bar .btns{flex-wrap:nowrap}.fl-bar a.btn{text-decoration:none;display:flex;align-items:center;justify-content:center}
+.fl-bar .btn.primary:disabled,.fl-bar a.btn.dis{opacity:.4;pointer-events:auto;cursor:default}
+
+/* v3.9.5: Confirm tests - site picker for a test line that names no site (Trichomonas, CT/GC NAAT): 2 x 2 buttons, 48 px tall */
+.sitepick{margin:8px 0 2px}
+.sitepick-q{font-size:15px;font-weight:600;margin:0 0 6px}
+.seg2.sitepick-b{flex-wrap:wrap}
+.seg2.sitepick-b .seg2b{flex:1 1 calc(50% - 4px);min-height:48px}

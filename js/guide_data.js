@@ -53,7 +53,8 @@ const G={source:'Collection guides and patient instructions (supplied by K. Will
   invalid:['It is returned after 7 days','The sample freezes or gets too hot','Too much poop is collected','Poop touches pee or toilet water']},
  {id:'ll_doc49222', kind:'patient', issuer:'LifeLabs', issuerBasis:'LifeLabs logo printed on each page (image, not text)', title:'Swab - CTGC or Trichomonas Self Collected Vaginal Swabs',
   heading:'Self-Collected Vaginal Swab – for CTGC or Trichomonas Testing', docNumber:'Doc.#49222', version:'Ver 2.0', date:null, url:null,
-  dictIds:['trich'], kit:'Aptima Multitest Swab', // t228: named by the LifeLabs TRICHOMONAS SELF COLLECTED VAGINAL SWAB page
+  dictIds:['ct_gc_trich_self'], kit:'Aptima Multitest Swab', // v3.9.5: + the CT/GC/Trich self-collected page (same Doc.#49222: 'All 3 tests can be performed from a single swab.')
+  // t228: named by the LifeLabs TRICHOMONAS SELF COLLECTED VAGINAL SWAB page
   share:['All 3 tests can be performed from a single swab.'],
   steps:['Carefully insert the swab into the vagina about 2 inches (5 cm) past the introitus and gently rotate the swab for 10 to 30 seconds.',
    'Immediately place the swab into the transport tube so that the score line is at the top of the tube.',
@@ -61,7 +62,8 @@ const G={source:'Collection guides and patient instructions (supplied by K. Will
    'Label the tube with your name, date of birth, and date of collection. Unlabelled specimens will not be tested.'],
   storage:['Swab may be stored refrigerated or at room temperature.']},
  {id:'ll_doc31847', kind:'guide', issuer:'LifeLabs', issuerBasis:'LifeLabs logo printed on each page (image, not text)', title:'Chlamydia and Gonorrhea Collection Instructions', docNumber:'Doc#31847', version:'Ver 5.0', date:null, url:null,
-  dictIds:['ct_ng_urine','ct_ng_vaginal','ct_ng_cervix','ct_ng_urethra','ct_ng_rectal','ct_ng_throat','urine_trich'],
+  dictIds:['ct_ng_urine','ct_ng_vaginal','ct_ng_cervix','ct_ng_urethra','ct_ng_rectal','ct_ng_throat','urine_trich','trich_cervix','trich_vaginal','trich_urethra'], // v3.9.5: Trichomonas swab sites
+  share:['Chlamydia, Gonorrhea and Trichomonas nucleic acid amplification testing can be performed from a single APTIMA swab or urine specimen.'],
   sites:{
    ct_ng_vaginal:{site:'Vagina – Nucleic Acid Amplification Testing (NAAT)', device:['Small swab with pink shaft for collecting specimen','Swab Specimen Transport Tube'],
     steps:['Insert the pink swab into the vagina 3-5 cm past the introitus and rotate gently for 10-30 seconds, touching the vaginal walls, to collect the specimen','Remove the cap from the transport tube','Place the pink swab into the tube','Break the shaft at the scored line and discard the top portion; recap the tube'],
@@ -99,7 +101,7 @@ const G={source:'Collection guides and patient instructions (supplied by K. Will
    boric:{name:'Urine Preservative/Boric Acid Tube – Urine Culture Only', not:'Do not use for urine macroscopic or microscopic', ids:['culture_urine','urine_macro_culture']}}},
  {id:'ll_genital_guide', kind:'guide', issuer:null, issuerNote:'no issuer, document number or date printed; listed under "Healthcare providers information" on the LifeLabs CHLAMYDIA and GC page',
   title:'Clinician’s guide to sample collection for GENITAL sites', docNumber:null, version:null, date:null, url:null,
-  dictIds:['ct_ng_vaginal','ct_ng_cervix','ct_ng_urethra','ct_ng_urine','urine_trich'],
+  dictIds:['ct_ng_vaginal','ct_ng_cervix','ct_ng_urethra','ct_ng_urine','urine_trich','trich_cervix','trich_vaginal','trich_urethra'],
   rows:[{order:'Genital Chlamydia and Gonorrhea (NAAT)', cells:['APTIMA Unisex Swab: Cervical (F) Urethral (M)','APTIMA Multitest Swab: Vaginal Self Collected (F)','Sterile Orange Top: Urine (F & M)']},
    {order:'Trichomonas (NAAT)', cells:['APTIMA Unisex Swab: Cervical (F) Urethral (M)','APTIMA Multitest Swab: Vaginal Self Collected (F)','Sterile Orange Top: Urine (F & M)']},
    {order:'Genital Chlamydia, Gonorrhea and Trichomonas (NAAT)', cells:['APTIMA Unisex Swab: Cervical (F) Urethral (M)','APTIMA Multitest Swab: Vaginal Self Collected (F)','Sterile Orange Top: Urine (F & M)']}],
@@ -195,6 +197,13 @@ const G={source:'Collection guides and patient instructions (supplied by K. Will
   tdg:'All samples must be in acceptable sample collection container and properly packaged as per transport Canada, Transport of Dangerous Goods Regulations.',
   shipTo:['CW Department of Pathology Specimen Receiving Room 2J20',"Children's & Women's Health Centre of British Columbia - Laboratory",'4500 Oak Street','Vancouver, BC','V6H 3N1'],
   additionalFiles:['Collection_Device-CLEAR_TRANSPORT_MEDIUM_Culture_S']}
+ /* v3.9.5 (2026-12-14): LifeLabs Trichomonas Collection Instructions (PDF supplied by K. Williams; web copy below, linked on every Trichomonas card).
+    Card steps / notes per site are in collection-src/entries/trichomonas*.json (checked against this text by the build); here: the shared-specimen wording. */
+ ,{id:'ll_doc57718', kind:'guide', issuer:'LifeLabs', issuerBasis:'LifeLabs web address of the PDF (lifelabs.azureedge.net, "LifeLabs-BC" in the file name); no issuer name in the PDF text',
+  title:'Trichomonas Collection Instructions', docNumber:'Doc#57718', version:'Ver 2.0', date:null,
+  url:'https://lifelabs.azureedge.net/lifelabs-wp-cdn/2020/02/Trichomonas-Collection-Instructions-LifeLabs-BC.pdf',
+  dictIds:['trich_cervix','trich_vaginal','trich_urethra','urine_trich'],
+  share:['Chlamydia, Gonorrhea and Trichomonas nucleic acid amplification testing can be performed from a single APTIMA swab or urine specimen.']}
 ]};
 G.byDict={};for(const e of G.entries)for(const id of e.dictIds||[])(G.byDict[id]=G.byDict[id]||[]).push(e);
 if(typeof module!=='undefined'&&module.exports)module.exports=G;else root.GuideData=G;

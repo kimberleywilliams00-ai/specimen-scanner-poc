@@ -5,8 +5,9 @@
 const $=id=>document.getElementById(id);
 let cvReady=null,ocrWorker=null,current=null;
 const D=window.ReqDict;
-const APP_VERSION='v3.8.25'; // must match version.json and VERSION in sw.js
-const APP_DATE='2026-10-27';
+const APP_VERSION='v3.9.14'; // must match version.json and VERSION in sw.js
+const APP_DATE='2026-12-16'; // fallback only (v3.9.13): the header date is read from version.json
+if(window.Verification)window.Verification.version=APP_VERSION; // v3.9.0: shown in the pre-filled 'Flag a discrepancy' link
 
 function waitCv(){if(cvReady)return cvReady;cvReady=new Promise(res=>{
   const check=()=>{const c=window.cv;if(!c){setTimeout(check,100);return;}
@@ -58,6 +59,9 @@ function el(tag,attrs,...kids){const e=document.createElement(tag);for(const k i
 
 /* ui2: Step 1 'Confirm tests' - compact list; flagged lines (red possible missed line / not recognised, amber check) first and expanded;
    what the scan read, section and form notes sit behind a small tap on each row. Same item states and selection logic as v3.7. */
+/* v3.9.5 (K. Williams 2026-12-14): a test line that names no site (Trichomonas, CT/GC NAAT - ReqDict.SITE_PICK) asks for the specimen site on this screen;
+   Build plan stays disabled until every such line ticked on the form (or added by hand) has a site, or is removed. */
+const SP=D.SITE_PICK||{};const needSite=it=>!!(it&&it.id&&SP[it.id]&&!it.removed);
 function render(r){
   const L=$('layout');L.innerHTML='';
   const line=(cls,text)=>L.appendChild(el('div',{class:'stat '+cls,text}));
@@ -73,8 +77,8 @@ function render(r){
   $('stepsub1').textContent=r.manual?'Add each test from the requisition':`${nt} read${nv+warn.length?` · ${nv+warn.length} to check`:''} · tick each against the paper${form?' · '+form:''}`; // turn 48 (Confirm A)
   const list=$('list');list.innerHTML='';
   const frank=i=>i.warn?0:i.status==='unrecognized'?1:2; // red first (possible missed line, not recognised), then amber
-  const flagged=r.items.filter(i=>i.warn||(i.checked!==false&&i.status!=='ok')).sort((a,b)=>frank(a)-frank(b));
-  const ok=r.items.filter(i=>!i.warn&&i.checked!==false&&i.status==='ok');
+  const flagged=r.items.filter(i=>i.warn||(i.checked!==false&&(i.status!=='ok'||needSite(i)))).sort((a,b)=>frank(a)-frank(b)); // v3.9.5: + site not stated
+  const ok=r.items.filter(i=>!i.warn&&i.checked!==false&&i.status==='ok'&&!needSite(i));
   const unt=r.items.filter(i=>!i.warn&&i.checked===false);
   r.items.forEach((it,i)=>{it._i=i;});
   /* turn 48 (Confirm A): each flagged line is its own card (red: possible missed / not recognised, amber: check); confirmed lines share one green-edged card */
@@ -87,7 +91,7 @@ function render(r){
   const ov=$('overlay');if(r.image){drawOverlay(r);ov.classList.remove('hidden');}else ov.classList.add('hidden');}
 
 function itemEl(it,r){
-  const flag=it.warn||(it.checked!==false&&it.status!=='ok');
+  const flag=it.warn||(it.checked!==false&&it.status!=='ok')||needSite(it);
   const cls='item '+(it.warn?'missed':it.checked===false?'unticked':it.status);const cb=el('input',{type:'checkbox'});// ui2 (2026-10-13, K. Williams): every scanned line starts UNchecked - the nurse confirms each test against the paper. Manually added
   // tests start checked (the nurse picked them). it.selected survives Back to tests (the list DOM is kept, not rebuilt).
   if(it.selected===undefined)it.selected=!!it.manual;cb.checked=it.selected;
@@ -103,6 +107,7 @@ function itemEl(it,r){
   const title=el('span',{class:'name'},nameBlock);
   if(it.status==='verify')title.appendChild(el('span',{class:'badge',text:it.boxDetected===false?'check box?':'check'}));
   if(it.status==='unrecognized')title.appendChild(el('span',{class:'badge bad',text:'not recognised'}));
+  if(needSite(it))title.appendChild(el('span',{class:'badge',text:'choose site'}));
   if(it.checked===false)title.appendChild(el('span',{class:'badge grey',text:'unticked'}));
   const lab=el('label',{class:'rowlab'},cb,title);
   // what the scan read + section + notes: behind a small tap for normal rows, shown for flagged rows
@@ -120,20 +125,34 @@ function itemEl(it,r){
   if(more.children.length){if(flag)body.appendChild(more);
     else{more.hidden=true;tog=el('button',{type:'button',class:'moreb','aria-expanded':'false','aria-label':'Show what the scan read',text:'⋯'});
       tog.addEventListener('click',()=>{more.hidden=!more.hidden;tog.setAttribute('aria-expanded',String(!more.hidden));});body.appendChild(more);}}
-  if(!it.id||it.status==='verify'){const sel=el('select',{'aria-label':'Choose the matching test'});sel.appendChild(el('option',{value:'',text:it.id?'Change test…':'Choose matching test…'}));
-    for(const t of D.TESTS.slice().sort((a,b)=>a[1].localeCompare(b[1])))sel.appendChild(el('option',{value:t[0],text:t[1]}));
+  /* v3.9.5: site picker - big two-by-two buttons (same .seg2 buttons as the plan's questions); after a pick the row shows the chosen site test and the buttons stay to change it */
+  let row=null;
+  const spk=needSite(it)?SP[it.id]:it.siteFrom&&SP[it.siteFrom];
+  if(spk){if(needSite(it)){cb.disabled=true;cb.checked=false;it.selected=false;}
+    const box=el('div',{class:'sitepick'},el('div',{class:'sitepick-q',text:needSite(it)?spk.label+' - the requisition does not say the site. Choose the specimen:':'Specimen site:'}));
+    const g=el('div',{class:'seg2 sitepick-b',role:'group','aria-label':'Specimen site for '+spk.label});
+    for(const [sid,lab] of spk.options){const on=it.id===sid;const b=el('button',{type:'button',class:'seg2b'+(on?' on':''),'aria-pressed':String(on),'data-site':sid,text:lab});
+      b.addEventListener('click',()=>{const e=D.BYID[sid];if(!e)return;if(!it.siteFrom)it.siteFrom=it.id;it.id=sid;it.testName=e.name;it.category=e.category;it.status='ok';it.selected=true;
+        const nr=itemEl(it,r);const card=row.closest('.ccard');const grp=$('grpTests');
+        if(card&&card.id!=='grpTests'&&grp&&it.checked!==false){row.remove();if(!card.querySelector('.item'))card.remove();grp.appendChild(nr);}else row.replaceWith(nr);updConfirm();});
+      g.appendChild(b);}
+    box.appendChild(g);body.appendChild(box);}
+  if((!it.id||it.status==='verify')&&!spk){const sel=el('select',{'aria-label':'Choose the matching test'});sel.appendChild(el('option',{value:'',text:it.id?'Change test…':'Choose matching test…'}));
+    for(const t of D.TESTS.slice().filter(t=>!SP[t[0]]).sort((a,b)=>a[1].localeCompare(b[1])))sel.appendChild(el('option',{value:t[0],text:t[1]}));
     sel.addEventListener('change',()=>{if(!sel.value)return;const e=D.BYID[sel.value];it.id=e.id;it.testName=e.name;it.category=e.category;it.status='ok';it.manual=true;cb.checked=true;it.selected=true;updConfirm();nameTxt.textContent=e.name;});
     body.appendChild(sel);}
-  const row=el('div',{class:cls+(flag?' flagged':'')},body,tog);
+  row=el('div',{class:cls+(flag?' flagged':'')},body,tog);
   /* turn 48: round ✕ removes the line from the list (and from the plan) */
   const x=el('button',{type:'button',class:'xrm','aria-label':'Remove '+nameTxt.textContent,text:'✕'});
   x.addEventListener('click',()=>{it.removed=true;it.selected=false;const card=row.closest('.ccard');row.remove();if(card&&card.id!=='grpTests'&&!card.querySelector('.item'))card.remove();updConfirm();});
   row.appendChild(x);return row;}
 
 /* ui2: Build plan stays disabled until at least one test is ticked */
-function updConfirm(){const n=current?current.items.filter(i=>i.selected).length:0;const b=$('confirm');b.disabled=!n;
+function updConfirm(){const n=current?current.items.filter(i=>i.selected&&!needSite(i)).length:0;const b=$('confirm');
+  const pend=current?current.items.filter(i=>!i.warn&&i.checked!==false&&needSite(i)):[]; // v3.9.5: a ticked line with no site blocks the plan
+  b.disabled=!n||pend.length>0;
   b.textContent='Build plan · '+n+' ticked'; // turn 48 (Confirm A)
-  $('confirmHint').hidden=true;} // turn 48: hint now in the subtitle ('tick each against the paper')
+  const h=$('confirmHint');if(pend.length){h.textContent='Choose the specimen site for '+[...new Set(pend.map(i=>SP[i.id].label))].join(' and ')+' (or remove the line) to build the plan.';h.hidden=false;}else h.hidden=true;} // turn 48: hint now in the subtitle; v3.9.5: shown only for a missing site // turn 48: hint now in the subtitle ('tick each against the paper')
 function drawOverlay(r){const cv=window.cv;const c=$('overlay');const m=r.image;const rgba=new cv.Mat();cv.cvtColor(m,rgba,cv.COLOR_GRAY2RGBA);
   for(const it of r.items){const col=it.checked===false?[150,150,150,255]:it.status==='ok'?[0,160,0,255]:it.status==='verify'?[230,140,0,255]:[220,0,0,255];
     const b=it.bbox;if(b)cv.rectangle(rgba,new cv.Point(b.x-4,b.y-4),new cv.Point(b.x+b.w+4,b.y+b.h+4),col,4);
@@ -196,7 +215,13 @@ $('discard').addEventListener('click',reset);$('finish').addEventListener('click
 function addManual(v,pickId){if(!v||!current)return;const m=pickId?null:D.match(v);
   const exact=pickId?D.TESTS.find(t=>t[0]===pickId):D.TESTS.find(t=>t[1]===v);const e=exact?D.BYID[exact[0]]:(m&&m.score>0.7?m:null);
   const it={id:e?e.id:null,testName:e?e.name:v,name:e&&pickId?e.name:v,raw:'',category:e?e.category:'Other',status:e?'ok':'unrecognized',checked:true,notes:[],manual:true};
-  it.selected=true;current.items.push(it);const g=$('grpTests');if(g)g.appendChild(itemEl(it));else $('list').appendChild(el('div',{class:'ccard ok',id:'grpTests'},itemEl(it)));$('addTest').value='';taClose();updConfirm();}
+  const add=x=>{x.selected=true;current.items.push(x);
+    if(needSite(x)){const L=$('list');L.insertBefore(el('div',{class:'ccard amb'},itemEl(x)),L.firstChild);return;} // v3.9.5: site not stated - own amber card at the top
+    const g=$('grpTests');if(g)g.appendChild(itemEl(x));else $('list').appendChild(el('div',{class:'ccard ok',id:'grpTests'},itemEl(x)));};
+  add(it);
+  // v3.9.4: a typed COMBINED requisition name (e.g. 'VAG CHRONIC AND TRICHOMONAS') also adds the other test(s) of that name
+  if(m&&e===m)for(const id of D.combinedExtras(m)){const x=D.BYID[id];if(x&&!current.items.some(o=>o.id===id))add({id,testName:x.name,name:x.name,raw:'',category:x.category,status:'ok',checked:true,notes:[],manual:true});}
+  $('addTest').value='';taClose();updConfirm();}
 $('addBtn').addEventListener('click',()=>addManual($('addTest').value.trim()));
 /* ui2 turn 30: Add-test type-ahead (on-device; names + all aliases incl. held-back ones via ReqDict.suggest). Keyboard: arrows, Enter, Esc. */
 /* ui2 turn 40 (K. Williams iPhone recording, v3.8.5): the field now sits at the TOP of Confirm tests, so there is NO scroll/resize logic
@@ -250,7 +275,9 @@ function showUpdateBanner(){
   document.body.appendChild(b);}
 async function checkVersion(){
   try{const r=await fetch('version.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();
-    if(j&&j.version&&j.version!==APP_VERSION)showUpdateBanner();}catch(e){/* offline: nothing to do */}}
+    if(j&&j.version&&j.version!==APP_VERSION)showUpdateBanner();
+    // v3.9.13: header date comes from version.json
+    if(j&&j.version===APP_VERSION&&j.date&&$('ver'))$('ver').textContent='App '+APP_VERSION+' ('+j.date+')';}catch(e){/* offline: nothing to do */}}
 let swReg=null,lastCheck=0;
 function checkForUpdates(){const now=Date.now();if(now-lastCheck<15000)return;lastCheck=now;
   if(swReg)swReg.update().catch(()=>{});checkVersion();}

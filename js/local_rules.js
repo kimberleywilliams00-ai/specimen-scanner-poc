@@ -111,6 +111,19 @@ const L={rules:[
  {id:'idp_cdiff_one_swab', kind:'shareSpecimen', source:'BC Gov guidance', sourceUrl:'https://www2.gov.bc.ca/gov/content?id=9C231B7C58E54FF4999A2B52AD396043', notLocal:true, date:'2026-10-11', /* turn 34: was mislabelled 'Local practice' - source is BC government guidance */ entries:['infectious_diarrhea_panel','c_diff'],
   guide:'bc_gpac_infectious_diarrhea', short:'One swab for both tests.',
   text:'One Copan FecalSwab covers both C. difficile and the Infectious Diarrhea Panel.'},
+ /* v3.9.4: CT/GC urine + Trichomonas urine are now two LifeLabs pages (CHLAMYDIA and GC DNA ASSAY - URINE, TRICHOMONAS URINE). LifeLabs Doc#31847 says one urine
+    specimen can serve both, so the plan shows ONE urine cup for the two tests (was one merged unit through ct_gc_urine.dictIdsVia). */
+ {id:'ctgc_trich_urine_one_cup', kind:'shareSpecimen', source:'LifeLabs Doc#57718 / Doc#31847 (CT/GC and Trichomonas on one urine)', date:'2026-12-14', notLocal:true, entries:['ct_gc_urine','trichomonas_urine'],
+  sourceUrl:'https://lifelabs.azureedge.net/lifelabs-wp-cdn/2020/02/Trichomonas-Collection-Instructions-LifeLabs-BC.pdf', guide:'ll_doc57718', // v3.9.5: Doc#57718 has the same sentence and a web address
+  short:'One cup for CT/GC and Trichomonas.',
+  text:'One urine specimen covers both CT/GC urine and Trichomonas urine (LifeLabs Doc#31847).'},
+ /* v3.9.5 (K. Williams 2026-12-14): CT/GC and Trichomonas from the SAME site share one Aptima swab (LifeLabs Doc#57718 and Doc#31847: "Chlamydia, Gonorrhea and
+    Trichomonas nucleic acid amplification testing can be performed from a single APTIMA swab or urine specimen."). idSets = per-site pairs; different sites never merge.
+    The CT/GC card hosts the merged swab (its BCCDC eLab kit, steps and picture); the Trichomonas site notes and document link are added to it. */
+ {id:'ctgc_trich_swab_same_site', kind:'shareSpecimen', source:'LifeLabs Doc#57718 / Doc#31847 (CT/GC and Trichomonas on one Aptima swab)', date:'2026-12-14', notLocal:true,
+  idSets:[['ct_ng_cervix','trich_cervix'],['ct_ng_urethra','trich_urethra']] /* v3.9.8: vaginal pair removed - CT/GC vaginal + Trichomonas vaginal now show the LifeLabs combined self-collected card (summary.js resolve) */, host:'ct_gc_genital',
+  sourceUrl:'https://lifelabs.azureedge.net/lifelabs-wp-cdn/2020/02/Trichomonas-Collection-Instructions-LifeLabs-BC.pdf', guide:'ll_doc57718', short:'One swab for CT/GC and Trichomonas.',
+  text:'One Aptima swab from the same site covers both CT/GC and Trichomonas (LifeLabs Doc#57718, Doc#31847). Different sites are separate swabs.'},
  /* ui2 (2026-10-12, turn 21): prepVolume - K. Williams' decision: the CT/GC urine prep line always shows the first-catch volume from
     LifeLabs Doc#31847 (quoteFrom, looked up verbatim in js/guide_data.js; the line shows no volume if the sentence is missing), even when a
     requisition note says 15-20 mL or LifeLabs Doc.#38123 says 30 mL. All source wordings stay verbatim in Details. */

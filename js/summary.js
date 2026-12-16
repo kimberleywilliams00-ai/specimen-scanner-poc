@@ -122,6 +122,17 @@ function resolve(items){const units=[],unknown=[],noSpec=[],by=new Map();
      bilirubin -> the chart's "Bilirubin" SST). u.chart.via marks it; tube_rules.js is not changed. */
   for(const u of units){if(u.chart)continue;const r=LR.rules.find(r=>r.kind==='chartAs'&&u.ids.length&&u.ids.every(i=>r.ids.includes(i))&&TR.byId[r.asChart]);if(!r)continue;const ch=TR.byId[r.asChart];
     u.chart=Object.assign({},ch,{via:r,partial:null,coverageNote:u.name+': not on the LifeLabs Quick Reference Chart (it lists “'+ch.chartNames.join(', ')+'”) - in the chart’s “'+ch.chartNames.join(', ')+'” tube per local practice: '+r.text.replace(/\.$/,'')+' ('+r.source+', '+r.date+'). '+r.basis.replace(/\.$/,'')});}
+  /* v3.9.8 (K. Williams 2026-12-16): a plan with CT/GC at the VAGINAL site AND Trichomonas - Vaginal (separate lines, a combined name, or the
+     Confirm-screen site picker) gets ONE card: the LifeLabs "Chlamydia, Gonorrhea & Trichomonas - Self-collected vaginal swab" entry
+     (ct_gc_trich_self_vag), instead of the merged BCCDC CT/GC + Trichomonas vaginal swab card. The vaginal CT/GC unit and the vaginal
+     Trichomonas unit are replaced by that entry (an already ordered combined unit is reused, never doubled). Cervix / urethral stay merged. */
+  { const vc=units.find(u=>u.entry&&u.entry.id==='ct_gc_genital'&&u.ids.includes('ct_ng_vaginal'));
+    const vt=units.find(u=>u.entry&&u.entry.id==='trichomonas'&&u.ids.includes('trich_vaginal'));
+    const ce=DATA.entries.find(e=>e.id==='ct_gc_trich_self_vag');
+    if(vc&&vt&&ce){let cu=units.find(u=>u.entry&&u.entry.id==='ct_gc_trich_self_vag');
+      if(!cu){cu={key:'E:'+ce.id,entry:ce,chart:null,ids:['ct_gc_trich_self'],items:[],name:short(ce)};units.splice(units.indexOf(vc),0,cu);}
+      for(const u of [vc,vt])for(const it of u.items)if(!cu.items.includes(it))cu.items.push(it);
+      for(const u of [vc,vt])units.splice(units.indexOf(u),1);} }
   for(const u of units){u.localTube=localTubeRule(u);u.route=formRoute(u);u.formOnly=!u.entry&&!u.chart&&!u.localTube;
     if(u.entry&&u.ids.length&&u.ids.every(i=>(u.entry.dictIdsVia||{})[i]))u.name=dictName(u.ids[0]);} // via-only: named after the test asked for
   return {units,known:units.filter(u=>u.entry),chartOnly:units.filter(u=>!u.entry),unknown,noSpec};}
@@ -348,9 +359,12 @@ function plan(units){
   // ui2 (2026-10-11, turn 10): ONE container for tests whose LifeLabs page says so (collect.shareWith {entries, quote}, verbatim),
   // e.g. C&S URINE (IF INDICATED): "If C&S and UA are ordered place both labels on the single container."
   // ui2 (turn 14): local practice - one specimen for several entries (shareSpecimen), supporting quotes from a guide reference
+  // v3.9.5: r.idSets = per-site sets of scanner ids (CT/GC + Trichomonas, same site only); r.host = entry whose card hosts the merged specimen
   for(const r of LR.rules.filter(r=>r.kind==='shareSpecimen')){const g=GD.entries.find(x=>x.id===r.guide);
-    const hit=others.filter(o=>o.members.some(m=>m.unit.entry&&r.entries.includes(m.unit.entry.id)));if(hit.length<2)continue;const o=hit[0];
-    for(const p of hit.slice(1)){o.members.push(...p.members);(o.sharedWith=o.sharedWith||[]).push({unit:p.members[0].unit,c:p.c,rule:r,g,from:o.members[0].unit});others.splice(others.indexOf(p),1);}}
+    for(const set of r.idSets||[r.entries]){const inSet=m=>r.idSets?m.unit.ids.some(i=>set.includes(i)):(m.unit.entry&&set.includes(m.unit.entry.id));
+      const hit=others.filter(o=>o.members.some(inSet));if(hit.length<2)continue;
+      if(r.host)hit.sort((a,b)=>(b.members[0].unit.entry&&b.members[0].unit.entry.id===r.host)-(a.members[0].unit.entry&&a.members[0].unit.entry.id===r.host));const o=hit[0];
+      for(const p of hit.slice(1)){o.members.push(...p.members);(o.sharedWith=o.sharedWith||[]).push({unit:p.members[0].unit,c:p.c,rule:r,g,from:o.members[0].unit});others.splice(others.indexOf(p),1);}}}
   for(const o of others.slice()){const sw=o.c&&o.c.shareWith;if(!sw||!others.includes(o))continue;
     for(const p of others.slice()){const pe=p.members[0].unit.entry;if(p===o||!pe||!sw.entries.includes(pe.id))continue;
       o.members.push(...p.members);(o.sharedWith=o.sharedWith||[]).push({unit:p.members[0].unit,c:p.c,quote:sw.quote,from:o.members[0].unit});others.splice(others.indexOf(p),1);}}
@@ -382,7 +396,7 @@ function plan(units){
       o.kits=lr?[{name:lr.container,g:{issuer:'Local practice',title:lr.source,date:lr.date},local:true}]:[{name:esp.kit,label:esp.label,g:eg}];
       o.steps={site:{site:esp.specimen,device:lr?[lr.container]:[esp.container],steps,comments:[]},g:eg};
       o.timeLimits=lr?[]:esp.timeLimits.map(t=>({text:t,g:eg}));o.storage=esp.storage;o.hTemp=!lr&&(esp.storage||esp.appNote)?'room':null;
-      o.extraElab=elabsOf(u).filter(x=>x!==eb).map(x=>({eb:x,sp:elabRow(x,u)})).filter(x=>x.sp);o.keySteps=esp.keySteps||null;}
+      o.extraElab=uniq(o.members.flatMap(m=>elabsOf(m.unit)).filter(x=>x!==eb)).map(x=>({eb:x,sp:(o.members.map(m=>elabRow(x,m.unit)).find(Boolean)||null)})).filter(x=>x.sp); /* v3.9.4: every merged member's eLab entry (CT/GC urine + Trichomonas urine are now two units in one cup) */o.keySteps=esp.keySteps||null;}
     // ui2 (2026-10-11): local practice - urine cups always refrigerated (any urine test)
     if(o.c&&(o.c.kind==='urine'||/urine/i.test(o.c.container||''))){o.cupRule=LR.rules.find(r=>r.kind==='urineCup')||null;if(o.cupRule)o.hTemp=null;}
     // ui2 (turn 11): local practice - kit from a guide row (GC culture: BCCDC Quick Reference green-top eSwab)
@@ -395,7 +409,7 @@ function plan(units){
       const vg=co.quoteFrom&&GD.entries.find(g=>g.id===co.quoteFrom.guide);if(vg&&JSON.stringify(vg).includes(co.quoteFrom.match))o.cupVol={text:co.volume,quote:co.quoteFrom.match,g:vg};}
     else if(!o.eb&&o.c&&o.c.kind==='urine'&&o.c.volume)o.cupVol={text:o.c.volume,page:true};}
   { // ui2: CT/GC urine + urine culture together -> two containers, numbered (both LifeLabs pages say so)
-    const ct=others.find(o=>o.members[0].unit.entry&&o.members[0].unit.entry.id==='ct_gc_urine'),cs=others.find(o=>o.members[0].unit.entry&&['cs_urine','cs_urine_if_indicated'].includes(o.members[0].unit.entry.id));
+    const ct=others.find(o=>o.members[0].unit.entry&&['ct_gc_urine','trichomonas_urine'].includes(o.members[0].unit.entry.id)),cs=others.find(o=>o.members[0].unit.entry&&['cs_urine','cs_urine_if_indicated'].includes(o.members[0].unit.entry.id));
     if(ct&&cs){ct.pairNo=1;cs.pairNo=2;const q=e=>(e.preTestPrep||[]).filter(x=>/#1|#2/.test(x));ct.pairText=q(ct.members[0].unit.entry);cs.pairText=q(cs.members[0].unit.entry);}}
   return {blood,nonBlood:others,conflicts:uniq(conflicts)};}
 
@@ -621,13 +635,13 @@ function render(host,items,opts){ // ui2: legacy full renderer, used as the sour
       box.appendChild(el('div',{class:'fact'},el('b',{text:'Same specimen for '+dictName(t.shared.ids[i])+': '}),'“'+ev.quote+'” ('+guideRef(gg(ev))+')'+(ev.also?' · “'+ev.also.quote+'” ('+guideRef(gg(ev.also))+')':'')));}
     { const cr=LR.rules.find(r=>r.kind==='collector');if(cr&&/swab/i.test((t.c&&t.c.container)||'')){ // ui2 turn 11: who may collect which swab site (local practice)
         const st=uniq(t.members.flatMap(m=>m.unit.ids.map(i=>cr.sites[i]).filter(Boolean)));
-        for(const k of st)if(cr.flags[k])box.appendChild(el('div',{class:'fact warn',text:cr.flags[k]}));
+        for(const k of st)if(cr.flags[k]&&k!=='confirm')box.appendChild(el('div',{class:'fact warn',text:cr.flags[k]}));
         if(st.length)box.appendChild(el('div',{class:'fact okline'},'✔ Local practice: '+cr.text+' ',el('span',{class:'small',text:'('+cr.source+', '+cr.date+')'})));} }
     if(t.kitRule){box.appendChild(el('div',{class:'fact okline'},'✔ Local practice: '+t.kitRule.text+' ',el('span',{class:'small',text:'('+t.kitRule.source+', '+t.kitRule.date+')'})));
       box.appendChild(el('div',{class:'fact small',text:'Sources differ on the swab: '+(t.kitRule.pageLabel||'LifeLabs page')+' container “'+t.c.container+'”; local practice follows the BCCDC Quick Reference (“'+t.kits[0].name+'”'+(t.kitAlso?' “'+t.kitAlso.text+'”':'')+').'}));}
     for(const sw of t.sharedWith||[]){if(!sw.rule){box.appendChild(el('div',{class:'fact'},el('b',{text:'Same container for '+sw.unit.name+' (LifeLabs page '+sw.from.entry.title+'): '}),'“'+sw.quote+'”'));continue;}
       box.appendChild(el('div',{class:'fact okline'},'✔ Local practice: '+sw.rule.text+' ',el('span',{class:'small',text:'('+sw.rule.source+', '+sw.rule.date+')'})));
-      if(sw.g)box.appendChild(el('div',{class:'small'},'Supporting wording - '+sw.g.issuer+', “'+sw.g.title+'” ('+sw.g.date+'): '+sw.g.share.map(q=>'“'+q+'”').join(' ')+' ',el('a',{href:sw.g.url,target:'_blank',rel:'noopener',text:'source'})));}
+      if(sw.g)box.appendChild(el('div',{class:'small'},'Supporting wording - '+sw.g.issuer+', “'+sw.g.title+'”'+(sw.g.date?' ('+sw.g.date+')':sw.g.docNumber?' ('+[sw.g.docNumber,sw.g.version].filter(Boolean).join(' ')+')':'')+': '+sw.g.share.map(q=>'“'+q+'”').join(' ')+' ',sw.g.url?el('a',{href:sw.g.url,target:'_blank',rel:'noopener',text:'source'}):null));}
     for(const m of t.members)if(m.c&&m.c.cardWarn&&t.kind!=='blood'){const ho=LR.rules.find(r=>r.kind==='handOut'&&m.unit.entry&&r.entries.includes(m.unit.entry.id)); // ui2 turn 17/19 (FIT)
       if(!ho){box.appendChild(el('div',{class:'fact warn',text:'Check: LifeLabs page says “'+m.c.cardWarn.replace(/^\d+\.\s+/,'')+'”'}));continue;}
       box.appendChild(el('div',{class:'fact okline'},'✔ Local practice: '+ho.text+' ',el('span',{class:'small',text:'('+ho.source+', '+ho.date+')'})));
@@ -658,6 +672,14 @@ function render(host,items,opts){ // ui2: legacy full renderer, used as the sour
     else if(g)box.appendChild(el('div',{class:'fact src',text:'Tube: '+TR.shortSource+' - “'+g.heading+'”'+(g.mode==='combined'&&t.members.length>1?' (one shared tube)':g.mode==='separate'?' (own tube for each test)':g.mode==='perTest'?' ('+g.tubesPerTest+' tubes per test)':'')}));
     else if(t.explicit&&t.members.length>1)box.appendChild(el('div',{class:'fact src',text:'Shared as stated in the LifeLabs directory: “'+t.members[t.members.length-1].c.shareNote+'”'}));
     else if(t.kind==='blood')box.appendChild(el('div',{class:'fact src',text:'Tube: LifeLabs Lab Test Information (test not on the Quick Reference Chart)'}));
+    // v3.9.6 (K. Williams): BCCDC eLab 'Trichomonas vaginalis Nucleic Acid Test (NAT)' marks the Endocervical Swab and Vaginal Swab rows
+    // "(Symptomatic Females Only)", like Urine. The Trichomonas cervix / vaginal swab cards (and a CT/GC + Trichomonas swab shared at that site) are
+    // LifeLabs cards, so the same BCCDC note is added here for the Trichomonas part. Not the urethral swab (BCCDC lists no urethral row for Trichomonas).
+    {const ebT=(ELAB.entries||[]).find(x=>x.id==='elab_trichomonas_vaginalis_nat');
+     if(ebT&&!(t.eb&&[t.eb.eb].concat((t.extraElab||[]).map(x=>x.eb)).includes(ebT)))for(const [id,row] of [['trich_cervix',/^Endo/],['trich_vaginal',/^Vaginal/]]){
+       if(!t.members.some(m=>(m.unit.ids||[]).includes(id)))continue;const spT=ebT.specimens.find(x=>row.test(x.specimen)&&x.restriction);if(!spT)continue;
+       box.appendChild(el('div',{class:'fact warn'},'Not for asymptomatic clients: '+dictName(id)+' - BCCDC tests it for symptomatic females only.'));
+       box.appendChild(el('div',{class:'fact small',text:'BCCDC eLab Handbook - '+ebT.title+' (Last Changed '+ebT.lastChanged+'), specimen row: “'+spT.specimen+'”.'}));}}
     box.__tube=t;wc.appendChild(box);}
   if(full.length&&P.blood.length)wc.appendChild(el('div',{class:'src','data-part':'fullnote'},'■ '+full.map(r=>r.detail).join(' ')+' ',...full.map(localTag)));
   host.appendChild(wc);

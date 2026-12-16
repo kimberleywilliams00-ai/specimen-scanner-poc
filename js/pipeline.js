@@ -226,6 +226,8 @@ function listSplit(name,whole){
        (>= 0.95, runner-up >= 0.04 behind) a different test. */
 const T221_PARENT_QUAL=true,T221_AND_TEST=true;
 function strongM(t,min){const m=D.match(t);return m&&m.score>=min&&!(min<1&&m.runnerUp&&m.runnerUp.score>m.score-0.04)?m:null;}
+/* v3.9.4: a printed line that is a COMBINED requisition name (e.g. VAG CHRONIC AND TRICHOMONAS) also gives the other tests of that name */
+function lineExtras(name,whole){return extraTests(name,whole).concat(D.combinedExtras(whole).filter(i=>!extraTests(name,whole).includes(i)));}
 function extraTests(name,whole){
   if(!name||!whole||whole.score<0.85)return [];const out=[];
   if(T221_PARENT_QUAL){const mm=name.match(/^([^,&\-–—:]+?)\s+[-–—:]\s+(.+)$/);
@@ -397,7 +399,7 @@ async function listMode(lines,boxes,boxOcr,fillAt,ctx){
             :{name:r.f,id:null,testName:null,score:0,status:o.checked!==false&&o.bbox?'missed':'unrecognized',warn:o.checked!==false&&o.bbox?'Possible missed line - check paper':undefined,listSplit:true}));}
         continue;} }
     outItems.push(o);
-    if(o.id&&o.status!=='missed')for(const id of extraTests(sp.name,m)){const e=D.BYID[id];   // t221
+    if(o.id&&o.status!=='missed')for(const id of lineExtras(sp.name,m)){const e=D.BYID[id];   // t221 (+ v3.9.4 combined names)
       outItems.push(Object.assign({},o,{id,testName:e?e.name:id,category:e?e.category:null,score:1,runnerUp:null,extraFrom:o.id,status:o.boxDetected?'ok':'verify'}));}}
   return {layout:'list',items:outItems,headers,looseMarks:loose.length,columnBoxes:bs.length,standingOrder:standingConsensus(outItems)};}
 /* If the same bracketed standing order is on most lines, report it once ('Standing order (all tests)') and flag the per-line
@@ -450,6 +452,6 @@ function gridMode(cv,clean,boxes,lines,gray){
     if(fill>=CHECK_THR){const e=D.BYID[tb.id];items.push({id:tb.id,testName:e?e.name:tb.name,category:e?e.category:'LifeLabs D2350',raw:tb.name,name:tb.name,notes:[],section:null,checked:true,fill:+fill.toFixed(3),boxDetected:!!(bb&&bd<0.6*s),bbox,score:1,status:'ok'});}}
   return {layout:'grid',form:'D2350',items,visibleTemplateBoxes:visible,landmarks:bestIn.length,M};}
 
-const api={scan,listMode,gridMode,CHECK_THR};
+const api={scan,listMode,gridMode,CHECK_THR,lineExtras};
 if(isNode)module.exports=api;else root.ReqPipeline=api;
 })(typeof self!=='undefined'?self:this);

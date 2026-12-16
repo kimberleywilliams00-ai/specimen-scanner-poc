@@ -22,7 +22,7 @@ const DICT_SHORT={cbc_diff:'CBC + diff',cbc:'CBC',alt_ast_ggt:'ALT, AST, GGT',hc
   glucose_fasting:'Fasting glucose',glucose_random:'Glucose',drug_valproic:'Valproic acid',ct_ng_urine:'Chlamydia/GC urine',hbv_dna:'HBV DNA',
   hbeag:'HBeAg',hbsag:'HBsAg',hcv_screen:'Hep C antibody',syphilis:'Syphilis',hiv_serology:'HIV serology',fibrinogen:'Fibrinogen',
   ct_ng_rectal:'Chlamydia/GC rectal',ct_ng_throat:'Chlamydia/GC throat',ct_ng_vaginal:'Chlamydia/GC vaginal',ct_ng_cervix:'Chlamydia/GC cervix',
-  ct_ng_urethra:'Chlamydia/GC urethra',urine_trich:'Trichomonas urine',culture_urine:'Urine culture',urine_macro_culture:'Urinalysis + culture',
+  ct_ng_urethra:'Chlamydia/GC urethra',urine_trich:'Trichomonas urine',trich:'Trichomonas (site not stated)',trich_cervix:'Trichomonas cervix',trich_vaginal:'Trichomonas vaginal',trich_urethra:'Trichomonas urethra',ct_gc_trich_self:'Chlamydia/GC + Trichomonas (self-collected)',ct_ng_nosite:'Chlamydia/GC (site not stated)',culture_urine:'Urine culture',urine_macro_culture:'Urinalysis + culture',
   gc_culture_cervix:'GC culture cervix',gc_culture_urethra:'GC culture urethra',gc_culture_throat:'GC culture throat',gc_culture_rectum:'GC culture rectal',gc_culture_other:'GC culture (other site)'};
 const VIA_SHORT={urine_trich:'Trichomonas'}; // ui2: test done on another test's specimen (source says shared)
 function shortName(u){if(u.forCompanion)return u.forCompanion.reqName; /* turn 14 */if(u.entry&&u.entry.id==='hematology_panel')return u.ids.includes('cbc_diff')?'CBC + diff':'CBC';
@@ -44,6 +44,8 @@ function thumbOf(t,nb){
   const kit=t.eb&&!t.eb.local?t.eb.sp.kit:'';const c=(t.label||'');
   if(/Multitest/.test(kit)||(!t.eb&&/Aptima Multitest/i.test(c)))return ['aptima_multitest_swab','Aptima Multitest swab kit'];
   if(/Unisex/.test(kit))return ['aptima_unisex_swab','Aptima Unisex swab kit'];
+  /* v3.9.5 (K. Williams 2026-12-14): per-site picture named in the entry (collect.imgBy[scanner id] = [image, alt]) - Trichomonas swab sites. A merged CT/GC card keeps its kit picture (above). */
+  for(const m of t.members||[]){const ib=m.c&&m.c.imgBy;const k=ib&&m.unit.ids.map(i=>ib[i]).find(Boolean);if(k)return k;}
   if(/Copan Fecal/i.test(c))return ['copan_fecalswab_orange_cap','Copan FecalSwab container']; // LifeLabs 'Swab (Copan Fecal)'
   // draft t285 (K. Williams asked; sources: LifeLabs Doc#31971 "BCCA Copan Flocked Swab for HPV testing."; BC Cancer Cervix Self-Screening Kit Nov 2024 red-cap dry tube). Not published.
   if(/CERVIX SELF-SCREENING/i.test(c))return ['copan_floqswab_red_cap_dry','BCCA Copan FLOQSwab (red cap, dry)'];
@@ -51,7 +53,8 @@ function thumbOf(t,nb){
      Practice: Copan Gel Amies (blue top) for bacterial cultures (nose, wound, throat / Doc#31971 culturette).
      LifeLabs nose/wound pages say "Culturette - Copan Liquid Amies Single Plastic" — clarification pending LifeLabs.
      Mini Culturettes photo left unused. NOT HPV FLOQ, Aptima, or GC eSwab (kitRule). BV/yeast still via kitRule above. */
-  { const BACT_CS=new Set(['cs_nose_wound','wound_superficial','wound_deep','culture_throat']);
+  /* v3.9.5 (K. Williams 2026-12-14): C&S Vaginal - Chronic, page container "Swab (Copan with Amies)" (BCCDC genital guide: "Copan Liquid Amies vaginal swab") - same blue-top Amies picture. */
+  { const BACT_CS=new Set(['cs_nose_wound','wound_superficial','wound_deep','culture_throat','cs_vag_chronic']);
     if((t.members||[]).some(m=>BACT_CS.has(m.unit.entry&&m.unit.entry.id)||(m.unit.ids||[]).some(i=>BACT_CS.has(i))))
       return ['copan_blue_cap_swab_medium','COPAN blue-top Amies swab']; }
   if(/urine/i.test(c)||(t.eb&&t.eb.local&&/urine/i.test(t.eb.local.container||'')))return ['urine_container_orange_cap','Urine container'];
@@ -94,6 +97,13 @@ function handling(t){const c=t.c||{};const out=[];let cls='';
   if(!out.length)return {text:(t.chartOnly||[]).length?'Handling not in app yet - see Details':'',cls:'check'};
   const s=out.join(', ');return {text:s.charAt(0).toUpperCase()+s.slice(1),cls};}
 /* ui2 (2026-10-11): Other samples - kit, short steps, time limit (verbatim text from js/guide_data.js; source in Details) */
+/* v3.9.5 (K. Williams 2026-12-14): per-site verbatim notes (collect.cardNotesBy[scanner id]; Trichomonas Doc#57718 comments) and source document links
+   (collect.cardDocs) for every member - a merged CT/GC + Trichomonas swab or cup shows the Trichomonas notes and link too. */
+function cardExtras(t,cls){const out=[];const notes=uniq((t.members||[]).flatMap(m=>m.unit.ids.flatMap(i=>((m.c&&m.c.cardNotesBy)||{})[i]||[])));
+  for(const x of notes)out.push(el('div',{class:cls||'tc-kit',text:x}));
+  const docs=[];for(const m of t.members||[])for(const d of (m.c&&m.c.cardDocs)||[])if(!docs.some(x=>x.url===d.url))docs.push(d);
+  for(const d of docs)out.push(el('div',{class:(cls||'tc-kit')+' tc-doc'},el('a',{href:d.url,target:'_blank',rel:'noopener noreferrer',text:d.text})));
+  return out;}
 function otherBits(t){const out=[];
   if(t.kits&&!t.kitAlso)out.push(el('div',{class:'tc-kit'},el('b',{text:t.kits.some(k=>k.local)?'Container: ':'Kit: '}),t.kits.map(k=>k.name+(k.label?' ('+k.label+')':'')).join(' + '),
     t.kits.some(k=>k.local)?el('span',{class:'tc-local',text:t.cupOnly?t.cupOnly.short:'Local practice: send the cup, no Aptima transfer.'}):null));
@@ -117,6 +127,9 @@ function otherBits(t){const out=[];
   for(const m of t.members)if(m.unit.entry&&m.unit.entry.standIn)out.push(el('div',{class:'tc-kit'},el('b',{text:'Specimen: '}),m.unit.entry.specimenType));
   if(t.kitAlso)out.push(el('div',{class:'tc-kit',text:cap(t.kitAlso.text.replace(/^\*\s*/,'')).replace(/\.?$/,'.')})); // t228d: BCCDC QR footnote (swab named in the card title; verbatim kit in Details)
   for(const m of t.members)for(const fr of (m.c&&m.c.cardLinesG)||[])out.push(el('div',{class:'tc-kit',text:cap(fr.join(' ').replace(/\.?$/,'.'))})); // t228c: verbatim fragments from the source page
+  /* v3.9.5 (K. Williams 2026-12-14): per-site verbatim notes (collect.cardNotesBy[scanner id]; Trichomonas Doc#57718 comments) and source document links
+     (collect.cardDocs) for every member - a merged CT/GC + Trichomonas swab or cup shows the Trichomonas notes and link too. */
+  if(!(t.cupRule||/urine cup/i.test(t.label||'')))out.push(...cardExtras(t)); // urine cups: shown on the card face (urineLines), not in Details
   for(const x of t.timeLimits||[])out.push(el('div',{class:'tc-time',text:'Time limit: '+x.text}));
   return out;}
 const isBCCDC=t=>!(t.group&&t.group.lab==='LifeLabs')&&!(t.c&&t.c.centrifuge===true&&!t.local&&t.c.destGroup!=='PHL'&&t.members.some(m=>m.unit.entry&&m.unit.entry.collect.some(x=>x.destGroup==='PHL')))&&(/* turn 44: chart LifeLabs SST / LifeLabs half of a two-tube panel */t.dest==='BCCDC'||(t.local&&t.local.destination==='BCCDC')||(t.c&&t.c.destGroup==='PHL')||(t.kind==='blood'&&t.members.length&&t.members.every(m=>H.isComm(m.unit))&&!t.members.some(m=>m.c&&m.c.destination)));
@@ -233,6 +246,94 @@ function seg(st,rerender,opts){const r=st.rule;const g=el('div',{class:'seg2',ro
   for(const a of r.answers){const on=st.answer===a.v;const b=el('button',{type:'button',class:'seg2b'+(on?' on':''),'aria-pressed':String(on),'data-rule':r.id,'data-v':a.v,text:a.label});
     b.addEventListener('click',()=>{opts.answers[r.id]=a.v;rerender();});g.appendChild(b);}return g;}
 
+
+/* v3.9.11 (K. Williams 2026-12-16): clutter cleanup, condensed long cards, clear document link labels. Display only; source text in the entries is unchanged. */
+const V3911_HIDE_FACE=[ // patient-facing lines removed from the card face (kept in Details & sources)
+  /^Provide patient with a copy of the H\. pylori Stool Antigen patient instructions\.$/,
+  /^Provide patient with a completed lab requisition, sterile container\(s\), transport bag and Sputum Patient Collection Instructions\.$/];
+const V3911_DUP_FACE=[ // duplicate sentences removed from the card face (the fuller line stays)
+  /^If patient is performing Celiac Disease for diagnosis, confirm with patient that they are on gluten-containing diet\.$/];
+const V3911_INTERNAL=/^(⚠\s*)?(Confirm with lab - |Step 4 "Allow to clot upright)/; // stray internal review notes removed from the card face
+const V3911_KEY={ // condensed cards: one verbatim key point on the face; the full steps move to Details & sources
+  ct_ng_cervix:'Remove excess mucus from the cervical os and surrounding mucosa using the cleaning swab',
+  ct_ng_urethra:'Insert the specimen collection swab (blue shaft swab in the package with the green printing) 2 to 4 cm into the urethra.',
+  trich_cervix:'Insert the blue swab into the cervical canal and rotate gently for 10-30 seconds to collect the specimen',
+  trich_vaginal:'Insert the pink swab into the vagina 3-5 cm past the introitus and rotate gently for 10-30 seconds, touching the vaginal walls, to collect the specimen'};
+const V3911_DOC_LABELS=[ // [href pattern, label]
+  [/Chlamydia-Gonorrhea-Trichomonas-Self-collected-vaginal-swab\.pdf/i,'Patient collection instructions – vaginal self-swab'],
+  [/Trichomonas-Collection-Instructions-LifeLabs-BC\.pdf/i,'LifeLabs Trichomonas collection instructions'],
+  [/cervix-self-screening-kit-instructions\.pdf/i,'Patient collection instructions – BC Cancer cervix self-screening kit'],
+  [/bccancer\.bc\.ca\/screening\/health-professionals/i,'BC Cancer cervix screening – health professionals'],
+  [/Quick-Reference-Collection-Chart/i,'LifeLabs Quick Reference Collection Chart'],
+  [/ORDER-OF-DRAW/i,'LifeLabs Order of Draw and Fill Level'],
+  [/STI%20screening%20and%20testing%20table\.pdf/i,'BCCDC Quick Reference STI Screening and Testing Guide'],
+  [/64253-Healthcare-Provider-Client-Order-Form\.pdf/i,'LifeLabs clinic supply requisition form']];
+function v3911Label(a){const h=a.getAttribute('href')||'';const t=a.textContent.trim();
+  for(const [re,lab] of V3911_DOC_LABELS)if(re.test(h))return lab;
+  if(/elabhandbook\.info/i.test(h)){ // keep the handbook entry title when the link text is the entry name
+    if(/^(BCCDC eLab handbook|www\.elabhandbook\.info\/phsa)$/i.test(t))return 'BCCDC eLab Handbook';
+    return /^BCCDC eLab Handbook/.test(t)?t:'BCCDC eLab Handbook – '+t;}
+  if(/^https?:\/\/tests\.lifelabs\.com\/?$/i.test(h)){ // directory home (no test page in the app yet)
+    if(/^tests\.lifelabs\.com$/i.test(t))return 'LifeLabs test directory';
+    return t+' – LifeLabs test directory';}
+  if(/tests\.lifelabs\.com\/s\/article/i.test(h)){
+    if(/^LifeLabs$/i.test(t))return t; // small source tag, not a document link label
+    const m=t.match(/^LifeLabs page:\s*(.+)$/);return 'LifeLabs test page – '+(m?m[1]:t);}
+  return null;}
+function v3911Cleanup(host){
+  for(const card of host.querySelectorAll('.tcard')){
+    const face=[...card.children].filter(x=>x.tagName!=='DETAILS');
+    const faceEls=face.flatMap(x=>[x,...x.querySelectorAll('*')]);
+    const ids=(card.textContent||'');
+    const det=card.querySelector('details');
+    // hide lines (moved into Details so the source wording stays available)
+    for(const e of faceEls){if(e.children.length&&!/^LI$/.test(e.tagName))continue;const t=e.textContent.trim();
+      if(V3911_HIDE_FACE.some(r=>r.test(t))||V3911_DUP_FACE.some(r=>r.test(t))||V3911_INTERNAL.test(t)){
+        if(det){const c=e.cloneNode(true);c.classList&&c.classList.remove('tc-warn','amb','tc-cav');det.appendChild(c);}
+        (e.tagName==='LI'&&e.parentElement.children.length===1?e.parentElement:e).remove();}}
+    // duplicated container: drop the 'Kit:' line when the card header already names the swab
+    const head=((card.querySelector('.tc-name')||{}).textContent||'').trim();
+    for(const k of [...card.querySelectorAll('.tc-kit')]){if(k.closest('details'))continue;const t=k.textContent.trim();const m=t.match(/^Kit:\s*(.+)$/);if(!m||!head)continue;
+      const kit=m[1].toLowerCase(),hd=head.toLowerCase();
+      const same=(/eswab/.test(hd)&&/eswab/.test(kit))||(/unisex swab/.test(hd)&&/unisex swab/.test(kit))||(/multitest swab/.test(hd)&&/multitest/.test(kit));
+      if(same)k.remove();}
+    // merged CT/GC urethra + Trichomonas urethra: the 1-hour no-voiding rule twice -> keep the first
+    const novoid=[...card.querySelectorAll('*')].filter(e=>!e.closest('details')&&e.children.length===0||(!e.closest('details')&&e.children.length<=1&&e.tagName==='DIV'))
+      .filter(e=>/no voiding for 1 hour|should not have urinated for at least 1 hour|not have voided within the last hour/i.test(e.textContent)&&![...e.children].some(c=>/void|urinat/i.test(c.textContent)));
+    for(const e of novoid.slice(1))e.remove();
+    // condensed cards
+    const names=[...card.querySelectorAll('.tc-tests')].map(x=>x.textContent).join(' ');
+    const ol=[...card.querySelectorAll('ol.tc-steps')].find(o=>!o.closest('details'));
+    if(ol){
+      const items=[...ol.children].map(li=>li.textContent.trim());
+      let key=null,title=null;
+      if(/Chlamydia\/GC cervix/.test(names)&&items.some(x=>/Remove excess mucus/.test(x))){key=V3911_KEY.ct_ng_cervix;title='Collection steps (BCCDC eLab Handbook, verbatim)';}
+      else if(/Chlamydia\/GC urethra/.test(names)&&items.some(x=>/2 to 4 cm into the urethra/.test(x))){key=V3911_KEY.ct_ng_urethra;title='Collection steps (BCCDC eLab Handbook, verbatim)';}
+      else if(/Trichomonas cervix/.test(names)&&items.some(x=>/cervical canal/.test(x))){key=V3911_KEY.trich_cervix;title='Collection steps (LifeLabs Trichomonas collection instructions, verbatim)';}
+      else if(/Trichomonas vaginal/.test(names)&&items.some(x=>/pink swab/.test(x))){key=V3911_KEY.trich_vaginal;title='Collection steps (LifeLabs Trichomonas collection instructions, verbatim)';}
+      else if(/H\. pylori stool antigen/.test(names)){key=null;title='Collection steps (verbatim)';
+        const kp=el('div',{class:'tc-kit',text:'Note: specimen cannot be shared/split with any other stool sample.'});
+        // key point already on the card as cardLines; only move the steps
+        const steps=[...ol.children];
+        const already=det&&[...ol.children].every(li=>det.textContent.includes(li.textContent.trim()));
+        if(det&&!already){det.appendChild(el('div',{class:'dx-sub',text:title}));det.appendChild(ol);}else ol.remove(); // steps already in Details: do not repeat them
+        continue;}
+      if(key){const label=items.find(x=>/^Label with the site\.$/.test(x));
+        const kd=el('div',{class:'tc-kit',text:key});ol.replaceWith(kd);if(label)kd.after(el('div',{class:'tc-kit',text:label}));
+        if(det){const full=el('ol',{class:'tc-steps dx-steps'},...items.map(x=>el('li',{text:x})));det.appendChild(el('div',{class:'dx-sub',text:title}));det.appendChild(full);}}
+    }
+    // duplicate links within one card (face and Details each)
+    for(const scope of [face, det?[det]:[]]){const seen=new Set();for(const root of scope)for(const a of [...root.querySelectorAll('a')]){const h=a.getAttribute('href')||'';if(!h)continue;
+      if(seen.has(h)){
+        if(a.parentElement&&a.parentElement.classList.contains('tc-doc')){const p=a.parentElement;a.remove();if(!p.textContent.trim())p.remove();}
+        else if(a.classList.contains('tn')){const nm=(a.dataset.v3911orig||a.textContent).replace(/^LifeLabs test page – /,'');a.replaceWith(document.createTextNode(nm));} // repeated test-name link (2nd tube of a panel): keep the name as plain text
+        else a.replaceWith(document.createTextNode(a.dataset.v3911orig||a.textContent)); // repeated inline attribution link: keep the words, drop the repeated link
+      } else seen.add(h);}}
+  }
+  // clear document labels on every link in the plan
+  for(const a of host.querySelectorAll('a[href]')){a.dataset.v3911orig=a.textContent.trim();const lab=v3911Label(a);if(lab&&a.textContent.trim()!==lab)a.textContent=lab;}
+}
+
 function render(host,items,opts){
   opts=opts||{};opts.answers=opts.answers||{};
   const y=typeof window!=='undefined'?window.scrollY:0;
@@ -339,6 +440,18 @@ function render(host,items,opts){
   const isOffChartTube=t=>!!(t.own||(!t.group&&!t.local&&(t.members||[]).some(m=>m.unit&&!m.unit.chart)));
   const offChartNote=t=>{if(!isOffChartTube(t))return null;const TR=root.TubeRules||{};
     return el('div',{class:'tc-offchart'},'Not on the ',TR.chartUrl?el('a',{href:TR.chartUrl,target:'_blank',rel:'noopener',text:'LifeLabs Quick Reference Chart'}):'LifeLabs Quick Reference Chart');};
+  /* v3.9.0 (K. Williams 2026-12-06): catalogue freshness on every card. Quiet grey 'Verified Mon YYYY' (per test; tests with different dates are
+     named), an amber note ONLY for a test whose verified date is more than Verification.CONFIG.reviewWindowDays old (never blocks the plan),
+     (v3.9.1: the single plan-level 'Flag a discrepancy' flow is flagSection(), below).
+     Presentation only - no plan logic reads this. */
+  const verBlock=t=>{const V=root.Verification;if(!V)return null;
+    const us=uniq(t.members.map(m=>m.unit)).filter(u=>!u.excludedBy);if(!us.length)return null;
+    const rows=us.map(u=>({u,st:V.status(u)}));const multi=rows.length>1;
+    const by=new Map();for(const r of rows){const k=r.st.unverified?'No verification date':r.st.label.replace(/^Verified /,'');if(!by.has(k))by.set(k,[]);by.get(k).push(shortName(r.u));}
+    const dateTxt=by.size===1?(rows[0].st.unverified?'No verification date':rows[0].st.label):'Verified '+[...by].map(([k,n])=>k+' ('+n.join(', ')+')').join(' · ');
+    const w=el('div',{class:'tc-ver'},el('div',{class:'tv-date',text:dateTxt}));
+    for(const r of rows)if(r.st.stale)w.appendChild(el('div',{class:'tv-stale',role:'note',text:(multi?shortName(r.u)+': ':'')+r.st.text}));
+    return w;};
     const card=(t,n,nb)=>{const box=tubeBox.get(t);const seen=new Set();const cav=moveCaveats(box,seen);
     const tests=t.members.map(m=>m.unit);const lines=tests.map(u=>testLine.get(u)).filter(Boolean);for(const d of lines)cav.push(...moveCaveats(d,seen));
     const warn=box?[...box.querySelectorAll('.fact.warn')].map(x=>x.textContent).filter(x=>!/NOT centrifuge/.test(x)):[];
@@ -355,16 +468,18 @@ function render(host,items,opts){
       compLine(t),
       h.bccdc?el('div',{class:'tc-hand'},'Do not centrifuge - clotted blood preferred as per ',el('a',{href:t.handling.elabUrl,target:'_blank',rel:'noopener',text:'BCCDC eLab handbook'})):null,h.bccdc?el('div',{class:'tc-hand',text:'Refrigerate'}):null, // turn 34
       (()=>{const ns=t.members.flatMap(m=>(m.slots||[m.c]).flatMap(x=>(x&&x.notes)||[]));return ns.some(n=>/minimum fill line/i.test(n))?el('div',{class:'tc-hand',text:'Fill to the minimum fill line - underfilled tubes are rejected'}):ns.some(n=>/completely full tube/i.test(n))?el('div',{class:'tc-hand',text:'Draw a completely full tube'}):null;})(), // turn 34: source-based fill (PT/PTT citrate pages) kept after 'Full tube' removal
-      ...(nb&&isCup(t)?urineLines(t):[h.text?el('div',{class:'tc-hand '+h.cls,text:h.text}):null,...cardPrep(t)]),
+      ...(nb&&isCup(t)?urineLines(t).concat(cardExtras(t,'tc-prep')):[h.text?el('div',{class:'tc-hand '+h.cls,text:h.text}):null,...cardPrep(t)]), // v3.9.5: + Trichomonas urine note / document link
       ...t.members.filter(m=>m.c&&m.c.cardNote).map(m=>el('div',{class:'tc-hand',text:shortName(m.unit)+': '+m.c.cardNote.replace(/^\d+\.\s+/,'').replace(/^./,x=>x.toLowerCase())})), // turn 29: plain source-based card line (fibrinogen 8 h)
       ...(t.calcNotes||[]).map(x=>el('div',{class:'tc-kit',text:shortName(x.unit)+': '+x.body})), // t229: calculated result (indirect bilirubin; LifeLabs page Methodology "Calculation")
       ...routeLines(t), // t199: e.g. LDL -> Full Lipid Profile (LifeLabs LDL CHOLESTEROL page)
       ...(nb&&!isCup(t)?otherBits(t):[]),
       ...t.members.filter(m=>m.unit.companion).map(m=>el('div',{class:'tc-kit'},m.unit.companion.satisfied?m.unit.companion.rule.satisfiedNote:m.unit.companion.rule.note,' ',el('span',{class:'tc-local',text:'Local practice'}))), // turn 14: CD4 needs a CBC
       t.drawLast?el('div',{class:'tc-kit'},'Draw last ',el('span',{class:'tc-local',text:'Local practice'})):null, // turn 14: ACD yellow
-      ...(nb?[]:uniq(t.members.flatMap(m=>((m.c&&m.c.cardLines)||[]).filter(Array.isArray).map(x=>JSON.stringify(x)))).map(j=>JSON.parse(j)).map(x=>el('div',{class:'tc-kit'},el('b',{text:x[0]}),x[1]))), // t228: requisition box (HFE sibling/parent)
+      ...(nb?[]:uniq(t.members.flatMap(m=>((m.c&&m.c.cardLines)||[]).filter(Array.isArray).map(x=>JSON.stringify(x)))).map(j=>JSON.parse(j)).map(x=>el('div',{class:'tc-kit'},el('b',{text:x[0]}),x[1]))),
+      ...(nb?[]:cardExtras(t)), // v3.9.7: per-test card notes (collect.cardNotesBy) on blood tube cards - Syphilis perinatal-screen note // t228: requisition box (HFE sibling/parent)
       ...warn.map(w=>el('div',{class:'tc-warn'+(/^(Kit|Volume) differs|not covered by|^Open question|^Check: |^Requires STI certified|^Confirm whether|^Site not stated|^BCCDC eLab accepts|^Not for asymptomatic|^CBC not on the requisition/.test(w)?' amb':''),text:w.replace(/^PTT is NOT in this tube - see the question above\.?$/,'PTT is not in this tube (see the heparin question above)')})),
       ...(REVIEW?[]:cav.filter(n=>!/ELECTROLYTES EXTENDED PANEL page/.test(n.textContent)).map(n=>cavEl(n.textContent))), /* turn 55 (K. Williams): Na/K-only electrolytes note is result scope, not collection - Details only */ // turn 34: amber notes on the card in normal mode
+      verBlock(t), /* v3.9.0: per-test 'Verified Mon YYYY', 90-day amber flag, 'Flag a discrepancy' link (js/verification.js) */
       /* t297 (K. Williams 2026-10-27): HPV / Cervix Self-Screening (hpv_self) — no Details & sources on the card (FLOQ + room temp + BC Cancer links already shown). Other tests unchanged. Discard legacy box/lines so they do not fall into plan-level Other details. */
       (()=>{const hpv=(t.members||[]).some(m=>m.unit&&(m.unit.ids||[]).includes('hpv_self'));
         if(hpv){if(box)box.remove();for(const d of lines)d.remove();return null;}
@@ -451,6 +566,46 @@ function render(host,items,opts){
     planDet.push(el('div',{class:'dx-sub',text:'Labelling'}),line?el('div',{class:'pw-t',text:line}):null,lab);}
   const ban=part('banner');if(SHOW_PAPERWORK&&ban&&ban.isConnected&&ban.parentNode===L)planDet.push(ban);
   const pdk=planDet.filter(Boolean);if(pdk.length)host.appendChild(el('section',{class:'blk'},details((showPw?'Labelling':'Labelling, paperwork')+' & sources',pdk,{dot:!showPw&&pwCav.length>0})));
+  /* v3.9.1 (K. Williams 2026-12-06): ONE understated 'Flag a discrepancy' button at the bottom of the plan (above References). Hidden until the Google Form
+     is configured in js/verification.js. Tap -> full-screen in-app step 1 (tick the tests in THIS plan, shown by display name) -> step 2 (tick the issues)
+     -> a link that opens the pre-filled Google Form in a new tab; the nurse only taps Submit there. Nothing is sent by the app; no patient data is used. */
+  const flagSection=units=>{const V=root.Verification;if(!V||!(V.CONFIG&&V.CONFIG.FLAG_BUTTON_ENABLED)||!V.formConfigured())return null; /* v3.9.7: hidden while FLAG_BUTTON_ENABLED is false (js/verification.js) */
+    const rows=[];const seen=new Set();for(const u of units){const k=shortName(u)+'|'+V.formName(u);if(seen.has(k))continue;seen.add(k);rows.push({u,label:shortName(u)});}
+    if(!rows.length)return null;
+    const selT=new Set(),selI=new Set();let ov=null;
+    const close=()=>{if(ov){ov.remove();ov=null;}};
+    const tick=(label,checked,on)=>{const cb=el('input',{type:'checkbox'});cb.checked=checked;cb.addEventListener('change',()=>on(cb.checked));return el('label',{class:'fl-row'},cb,el('span',{text:label}));};
+    const draw=step=>{if(!ov)return;const P=ov.querySelector('.flagpanel');P.innerHTML='';
+      const n=step===1?selT.size:selI.size;
+      P.appendChild(el('div',{class:'fl-top'},el('div',{class:'stephead'},el('div',{class:'step'},el('span',{class:'stepn',text:String(step)}),'Flag a discrepancy'),
+        el('div',{class:'stepsub',text:step===1?'Step 1 of 2 · Which tests look wrong? Tick all that apply.':'Step 2 of 2 · What looks wrong? Tick all that apply.'})),
+        el('button',{type:'button',class:'fl-x',text:'Close'})));
+      P.querySelector('.fl-x').addEventListener('click',close);
+      const list=el('div',{class:'fl-list'});
+      if(step===1)for(const r of rows)list.appendChild(tick(r.label,selT.has(r.u),c=>{c?selT.add(r.u):selT.delete(r.u);upd();}));
+      else for(const i of V.ISSUES)list.appendChild(tick(i,selI.has(i),c=>{c?selI.add(i):selI.delete(i);upd();}));
+      P.appendChild(list);
+      const bar=el('div',{class:'fl-bar'});
+      const note=el('div',{class:'fl-note',text:'Do not include client information. Nothing is sent until you submit the form.'});
+      const count=el('div',{class:'fl-count'});
+      let go;
+      if(step===1){go=el('button',{type:'button',class:'btn primary big',text:'Continue'});go.addEventListener('click',()=>{if(selT.size)draw(2);});
+        bar.appendChild(count);bar.appendChild(el('div',{class:'btns'},el('button',{type:'button',class:'btn ghost',text:'Cancel'}),go));bar.querySelector('.ghost').addEventListener('click',close);}
+      else{go=el('a',{class:'btn primary big',target:'_blank',rel:'noopener noreferrer',text:'Open form to submit'});
+        go.addEventListener('click',e=>{if(go.getAttribute('aria-disabled')==='true')e.preventDefault();});
+        bar.appendChild(note);bar.appendChild(count);bar.appendChild(el('div',{class:'btns'},el('button',{type:'button',class:'btn ghost',text:'Back'}),go));bar.querySelector('.ghost').addEventListener('click',()=>draw(1));}
+      P.appendChild(bar);
+      function upd(){const k=step===1?selT.size:selI.size;
+        count.textContent=k?(k+(step===1?(k>1?' tests':' test'):(k>1?' issues':' issue'))+' ticked'):(step===1?'Tick at least one test to continue.':'Tick at least one issue to continue.');
+        if(step===1){go.disabled=!k;}
+        else{if(k){go.setAttribute('aria-disabled','false');go.classList.remove('dis');go.href=V.flagUrl([...selT],[...selI],V.version,V.today());}
+          else{go.setAttribute('aria-disabled','true');go.classList.add('dis');go.removeAttribute('href');}}}
+      upd();};
+    const open=()=>{close();selT.clear();selI.clear();ov=el('div',{class:'flagov no-print',role:'dialog','aria-modal':'true','aria-label':'Flag a discrepancy'},el('div',{class:'flagpanel'}));host.appendChild(ov);draw(1);ov.scrollTop=0;};
+    const b=el('button',{type:'button',class:'flagbtn no-print',text:'Flag a discrepancy'});b.addEventListener('click',open);
+    return el('section',{class:'blk flagbar no-print'},el('div',{class:'flagbar-t',text:'Something look wrong or out of date?'}),b);};
+  { const pu=uniq(all.flatMap(t=>t.members.map(m=>m.unit)).concat(U.units.filter(u=>u.excludedBy&&!u.coveredBy))).filter(u=>u&&(u.entry||u.chart||u.ids&&u.ids.length));
+    const fs=flagSection(pu);if(fs)host.appendChild(fs); }
   { const TR=root.TubeRules||{};const lk=(u,t)=>u?el('li',{},el('a',{href:u,target:'_blank',rel:'noopener',text:t})):null; // turn 43: References (always shown)
     // t289 (K. Williams 2026-10-27): BCCDC STI Quick Reference in always-shown References (resources at bottom of collection guide)
     const bccdcSti='https://www.bccdc.ca/resource-gallery/Documents/Communicable-Disease-Manual/Chapter%205%20-%20STI/STI%20screening%20and%20testing%20table.pdf';
@@ -460,8 +615,92 @@ function render(host,items,opts){
   const tcard=part('tests');if(tcard&&!tcard.querySelector('.test-line'))tcard.remove();
   const left=[...L.children];
   if(left.length)host.appendChild(details('Other details',left,{cls:'secdx'}));
+  v3911Cleanup(host);
+  v3912(host);
   deglyph(host);
   return res;}
 
 CS.render=render;CS.renderPlan=render;
+/* v3.9.12 (K. Williams 2026-12-16): display copy-edits, standard storage wording, collection-instruction links.
+   Display only. The corrections come from collection-src/copy_edits.json (validated by tools/build_collection_data.py,
+   embedded as CollectionData.copyEdits). Source text in the data files is unchanged. */
+const V3912_CE=((root.CollectionData||{}).copyEdits)||{edits:[],displayRules:[],storageWording:{items:[]}};
+function v3912EntryIds(card){ // collection entry ids shown on this card (from its LifeLabs/eLab links and test names)
+  const CD=root.CollectionData||{entries:[]};const hrefs=[...card.querySelectorAll('a')].map(a=>a.getAttribute('href')||'');
+  return CD.entries.filter(e=>e.sourceUrl&&hrefs.includes(e.sourceUrl)).map(e=>e.id);}
+function v3912Nodes(scope){const w=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT);const out=[];let n;while((n=w.nextNode()))out.push(n);return out;}
+function v3912Replace(scope,orig,corr){let n=0;for(const t of v3912Nodes(scope)){if(t.nodeValue.includes(orig)){t.nodeValue=t.nodeValue.split(orig).join(corr);n++;}}return n;}
+function v3912CopyEdits(card,face,det){
+  const ids=v3912EntryIds(card);
+  for(const e of V3912_CE.edits||[]){
+    if(!ids.includes(e.entry))continue;
+    const scopes=[];if(e.scope!=='details')scopes.push(face);if(e.scope!=='face'&&det)scopes.push([det]);
+    for(const sc of scopes){
+      if(e.joinNext){ // rejoin a sentence split across two list items by a source line break
+        for(const li of sc.flatMap(x=>[...(x.matches&&x.matches('li')?[x]:[]),...x.querySelectorAll('li')])){
+          const nx=li.nextElementSibling;
+          if(li.textContent.trim()===e.original&&nx&&nx.tagName==='LI'&&nx.textContent.trim()===e.joinNext){li.textContent=e.corrected;nx.remove();}}
+        continue;}
+      for(const x of sc)v3912Replace(x,e.original,e.corrected);}}
+  for(const e of V3912_CE.displayRules||[]){
+    if(!ids.includes(e.entry))continue;
+    const sc=e.scope==='details'?(det?[det]:[]):face;
+    for(const x of sc)v3912Replace(x,e.original,e.corrected);}}
+function v3912Storage(face){ // card-face storage/handling line: standard plain wording, no numeric ranges
+  const items=((V3912_CE.storageWording||{}).items||[]).slice().sort((a,b)=>b.original.length-a.original.length);
+  for(const x of face)for(const h of [...(x.matches&&x.matches('.tc-hand,.tc-prep')?[x]:[]),...x.querySelectorAll('.tc-hand,.tc-prep')]){
+    if(h.children.length)continue;const t=h.textContent.trim();
+    for(const e of items){
+      if(t===e.original){h.textContent=e.corrected;h.setAttribute('data-v3912storage',e.original);break;}
+      const i=t.lastIndexOf(', '+e.original.toLowerCase());
+      if(e.original==='Room temp'&&i>=0&&i+e.original.length+2===t.length){h.textContent=t.slice(0,i)+', '+e.corrected.toLowerCase();h.setAttribute('data-v3912storage',e.original);break;}}}}
+/* standing rule (K. Williams 2026-12-16): if a collection-instructions document exists for a test, the card face links it.
+   URLs checked HTTP 200 on 2026-12-16 (see reports). Keyed by the card's LifeLabs test page URL. */
+const V3912_DOC_LINKS=[
+ {pages:['HELICOBACTER-PYLORI-STOOL-AG-Lower-Mainland'],label:'Patient collection instructions – H. pylori stool',url:'https://lifelabs.azureedge.net/lifelabs-wp-cdn/2019/01/Stool-Helicobacter-Pylori-Stool-Antigen-English.pdf'},
+ {pages:['C-DIFFICILE-MOLECULAR-ASSAY-Lower-Mainland','INFECTIOUS-DIARRHEA-PANEL-Lower-Mainland'],label:'Patient collection instructions – stool fecal swab',url:'https://lifelabs.azureedge.net/lifelabs-wp-cdn/2022/09/Stool-Fecal-Swab-English.pdf'},
+ {pages:['C-S-SPUTUM-Lower-Mainland'],label:'Patient collection instructions – sputum',url:'https://lifelabs.azureedge.net/lifelabs-wp-cdn/2018/09/Sputum-TB-AFB-Cytology-CandS.pdf'},
+ {pages:['IMMUNOCHEMICAL-FECAL-OCCULT-BLOOD-Lower-Mainland'],label:'Patient collection instructions – FIT',url:'https://www.bccancer.bc.ca/screening/Documents/FIT-Instructions.pdf'},
+ {pages:['C-S-URINE-Lower-Mainland','C-S-URINE-IF-INDICATED-Lower-Mainland','URINE-MACROSCOPIC-Lower-Mainland','URINE-MICROSCOPIC-Lower-Mainland','URINE-MICROSCOPIC-IF-INDICATED-Lower-Mainland'],label:'Patient collection instructions – urine C&S',url:'https://lifelabs.azureedge.net/lifelabs-wp-cdn/2018/09/Urine-TB-AFB-C_S-06-08.pdf'},
+ {pages:['CHLAMYDIA--GC-DNA-ASSAY---URINE-Lower-Mainland','TRICHOMONAS-URINE-Lower-Mainland'],label:'Patient collection instructions – urine CT/GC/Trichomonas',url:'https://lifelabs.azureedge.net/lifelabs-wp-cdn/2019/01/Urine-Chlamydia-Gonorrhea-Trichomonas.pdf'},
+ {pages:['CHLAMYDIA-AND-GONORRHOEA-NON-GENITAL-SITE-Lower-Mainland','CHLAMYDIA-and-GC-Lower-Mainland'],label:'LifeLabs collection instructions – Chlamydia/GC',url:'https://lifelabs.azureedge.net/lifelabs-wp-cdn/2020/02/Chlamydia-and-gonorrhea-Collection-Instructions-LifeLabs-BC.pdf'},
+ // v3.9.13 (K. Williams 2026-12-16): LifeLabs fasting preparation sheet Doc.#53520 'Patient Instructions - Blood Tests: Lipids and Glucose'
+ {pages:['GLUCOSE-FASTING-Lower-Mainland','LIPID-PROFILE-FULL-Lower-Mainland','INSULIN-2h-pc-Lower-Mainland'],labels:['Follow-up Lipid Profile – LifeLabs test directory'],label:'Patient preparation instructions – Fasting, glucose and lipids (LifeLabs)',url:'https://lifelabs.azureedge.net/lifelabs-wp-cdn/2019/03/Blood-Tests-Lipids-and-Glucose-English.pdf'},];
+function v3912DocLinks(card){
+  // a grouped card (.tgrp) lists several tests, each in its own .tl-body: link documents per test line
+  const units=card.classList.contains('tgrp')?[...card.querySelectorAll('.tl-body')]:[card];
+  for(const u of units){
+    const kids=[...u.children];
+    const hrefs=[...u.querySelectorAll('.tc-tests a')].map(a=>a.getAttribute('href')||'');
+    const have=new Set([...u.querySelectorAll('a')].filter(a=>!a.closest('details')).map(a=>a.getAttribute('href')));
+    const anchor=kids.filter(x=>x.classList&&x.classList.contains('tc-tests')).pop();if(!anchor)continue;
+    let after=anchor;
+    while(after.nextElementSibling&&after.nextElementSibling.classList.contains('tc-doc'))after=after.nextElementSibling;
+    const texts=[...u.querySelectorAll('.tc-tests a')].map(a=>a.textContent.trim());
+    for(const d of V3912_DOC_LINKS){if(!d.pages.some(p=>hrefs.some(h=>h.endsWith('/'+p)))&&!(d.labels||[]).some(l=>texts.includes(l)))continue;if(have.has(d.url))continue;
+      const div=el('div',{class:'tc-kit tc-doc'},el('a',{href:d.url,target:'_blank',rel:'noopener noreferrer',text:d.label}));
+      after.after(div);after=div;have.add(d.url);}}
+  // v3.9.14: a grouped card (.tgrp) links documents per test line; the fasting preparation sheet must not appear twice on one card
+  if(card.classList.contains('tgrp')){const seen=new Set();
+    for(const x of [...card.querySelectorAll('.tl-body .tc-doc')]){const a2=x.querySelector('a');const h=a2&&a2.getAttribute('href');if(!h)continue;
+      if(seen.has(h)&&/Blood-Tests-Lipids-and-Glucose-English\.pdf/.test(h))x.remove();else seen.add(h);}} // only the fasting preparation sheet is de-duplicated
+}
+function v3912(host){
+  for(const card of host.querySelectorAll('.tcard')){
+    const face=[...card.children].filter(x=>x.tagName!=='DETAILS');const det=card.querySelector('details');
+    v3912CopyEdits(card,face,det);
+    v3912Storage(face);
+    v3912DocLinks(card);}
+  v3913GttLinks(host);}
+/* v3.9.13: GTT tests have no collection card (shown as 'no collection info in the app'); link the preparation sheet on that notice.
+   The 50 g gestational screen is not covered by the sheet, so it is not linked. */
+const V3913_GTT=['GTT - gestational confirmation (75 g)','GTT - non-gestational'];
+const V3913_FAST_DOC=V3912_DOC_LINKS.find(d=>/Blood-Tests-Lipids-and-Glucose-English\.pdf/.test(d.url));
+function v3913GttLinks(host){if(!V3913_FAST_DOC)return;
+  for(const a of host.querySelectorAll('.ask')){const h=a.querySelector('.ask-h');if(!h)continue;
+    const nm=h.textContent.replace(/: no collection info in the app$/,'').trim();
+    if(!V3913_GTT.includes(nm)||a.querySelector('a[href="'+V3913_FAST_DOC.url+'"]'))continue;
+    const t=a.querySelector('.ask-t')||a;
+    t.after(el('div',{class:'ask-t tc-doc'},el('a',{href:V3913_FAST_DOC.url,target:'_blank',rel:'noopener noreferrer',text:V3913_FAST_DOC.label})));}}
+
 })(typeof self!=='undefined'?self:this);
