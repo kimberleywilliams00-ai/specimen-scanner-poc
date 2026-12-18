@@ -109,7 +109,7 @@ const L={rules:[
  /* ui2 (turn 14): shareSpecimen - ONE specimen for these LifeLabs entries (K. Williams). Supporting wording (verbatim) from a guide source in
     js/guide_data.js (quotes are looked up there; not shown if missing). */
  {id:'idp_cdiff_one_swab', kind:'shareSpecimen', source:'BC Gov guidance', sourceUrl:'https://www2.gov.bc.ca/gov/content?id=9C231B7C58E54FF4999A2B52AD396043', notLocal:true, date:'2026-10-11', /* turn 34: was mislabelled 'Local practice' - source is BC government guidance */ entries:['infectious_diarrhea_panel','c_diff'],
-  guide:'bc_gpac_infectious_diarrhea', short:'One swab for both tests.',
+  guide:'bc_gpac_infectious_diarrhea', short:'One swab for these tests.',
   text:'One Copan FecalSwab covers both C. difficile and the Infectious Diarrhea Panel.'},
  /* v3.9.4: CT/GC urine + Trichomonas urine are now two LifeLabs pages (CHLAMYDIA and GC DNA ASSAY - URINE, TRICHOMONAS URINE). LifeLabs Doc#31847 says one urine
     specimen can serve both, so the plan shows ONE urine cup for the two tests (was one merged unit through ct_gc_urine.dictIdsVia). */

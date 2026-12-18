@@ -234,6 +234,50 @@ function plan(units){
         if(!newer){t.caveats.push('Chart vs per-test PDF: '+m0.unit.name+' page says “'+sw.quote+'” but the chart (effective '+(PR?PR.chartDate:'?')+') is newer or a page date is missing - chart kept (separate tubes).');conflicts.push(m0.unit.name+' / '+mx.unit.name+': page says one tube, chart separate - chart kept.');continue;}
         t.members.push(...x.members);tubes.splice(tubes.indexOf(x),1);
         t.infos.push('One tube for '+m0.unit.name+' and '+mx.unit.name+': LifeLabs page “'+sw.quote+'” (pages published '+pd+' / '+px+', newer than the chart '+PR.chartDate+', which shows separate tubes; rule page_vs_chart_date).');}}}
+  /* v3.9.16 (K. Williams 2026-12-16: "the fasting insulin and insulin two hours PC need to be separate tubes since they're drawn at
+     different times"): Insulin 2h pc is drawn 2 hours after a meal, so it never shares a tube with Insulin fasting or Insulin random
+     (chart lists all three as "Insulin"). The other members of that tube stay together. */
+  { const has=(t,id)=>t.members.some(m=>m.unit.ids.includes(id));
+    for(const t of tubes.slice()){if(!has(t,'insulin_2h_pc'))continue;
+      const mv=t.members.filter(m=>m.unit.ids.includes('insulin_fasting')||m.unit.ids.includes('insulin_random'));if(!mv.length)continue;
+      t.members=t.members.filter(m=>!mv.includes(m));
+      const nt=mk({group:t.group,local:t.local,source:t.source,members:[]});
+      for(const m of mv){let d=nt.members.length&&tubes.find(x=>x===nt);nt.members.push(m);}
+      if(!t.members.length)tubes.splice(tubes.indexOf(t),1);} }
+  /* v3.9.16: a test covered by an ordered test (entry.includesDictIds, turn 46) still shares that one tube (LifeLabs, e.g. Thyroglobulin
+     Antibodies: "Note: Thyroglobulin is included."). Show the covered test's name on the covering card and count it as sharing the tube
+     (SST 5 mL when shared, t211). */
+  for(const u of live0){if(!u.coveredBy||!u.ids.every(i=>i==='thyroglobulin'))continue;const t=tubes.find(t=>t.members.some(m=>m.unit===u.coveredBy));if(!t)continue;
+    const c=u.entry?(u.entry.collect.find(c=>c.kind==='blood')||null):null;
+    t.members.push({unit:u,c,coveredName:true});}
+  /* v3.9.15 (K. Williams 2026-12-16: "If fasting glucose is included with fasting insulin, then only one tube would be needed."):
+     LifeLabs INSULIN FASTING page, External Pre-Test Preparation: "2. Fasting Glucose test is included." When Glucose - Fasting is also
+     ordered, it goes in the Insulin fasting tube (one tube) and stays named on that card. Only the glucose_fasting member moves; other
+     tests in the glucose tube (e.g. Lipids) keep their own tube. */
+  { const isId=(m,id)=>m.unit.ids.length===1?m.unit.ids[0]===id:m.unit.ids.includes(id)&&m.unit.ids.every(i=>i===id);
+    const it=tubes.find(t=>t.members.some(m=>isId(m,'insulin_fasting')));
+    const gt=tubes.find(t=>t!==it&&t.members.some(m=>isId(m,'glucose_fasting')));
+    if(it&&gt){const mv=gt.members.filter(m=>isId(m,'glucose_fasting'));
+      gt.members=gt.members.filter(m=>!mv.includes(m));it.members.push(...mv);it.v3915InclGlucose=true;
+      if(!gt.members.length)tubes.splice(tubes.indexOf(gt),1);} }
+  /* v3.9.17 (Katch QA audit / K. Williams 2026-12-16): tests drawn at different times never share a tube:
+     Cortisol AM + Cortisol PM (minimum 6 hours apart); Cortisol AM or PM + Cortisol random (random never replaces AM/PM);
+     Cortisol PM (afternoon) + a fasting test (morning): Fasting glucose, Fasting insulin, C-Telopeptide (fasting 8-10 h);
+     Fasting glucose + Random glucose. Insulin 2h pc is already kept apart from fasting/random insulin (v3.9.16). */
+  { const idsOf=t=>new Set(t.members.flatMap(m=>m.unit.ids));
+    const FASTING=['glucose_fasting','insulin_fasting','ctx'];
+    const conflict=(t,mv)=>{const a=idsOf(t),b=new Set(mv.flatMap(m=>m.unit.ids));const both=(x,y)=>(a.has(x)&&b.has(y))||(a.has(y)&&b.has(x));
+      if(both('cortisol_am','cortisol_pm')||both('cortisol_am','cortisol_random')||both('cortisol_pm','cortisol_random'))return true;
+      if((a.has('cortisol_pm')&&FASTING.some(f=>b.has(f)))||(b.has('cortisol_pm')&&FASTING.some(f=>a.has(f))))return true;
+      if(both('glucose_fasting','glucose_random'))return true;
+      return false;};
+    for(const t of tubes.slice()){
+      if(t.members.length<2)continue;
+      const groups=[];
+      for(const m of t.members){const g=groups.find(g=>!conflict({members:g},[m]));if(g)g.push(m);else groups.push([m]);}
+      if(groups.length<2)continue;
+      t.members=groups[0];
+      for(const g of groups.slice(1))mk({group:t.group,local:t.local,source:t.source,members:g});} }
   // per-tube facts, conflicts, caveats
   for(const t of tubes.filter(t=>t.local)){const r=t.local;t.label=r.tube.label;t.css=r.tube.css;t.rank=r.tube.rank;t.mix=r.mix;t.amber=[];
     // per-test centrifuge instructions from the LifeLabs pages (all blood slots of each member)
@@ -346,6 +390,22 @@ function plan(units){
         else{t.label='SST gold top (size not stated on the LifeLabs page)';t.sstSize={ml:null,none:true};
           t.infos.push('Tube size not stated on the LifeLabs page'+(per.some(x=>x.pg)?'':' (no LifeLabs page in the app)')+' for '+none.join(', ')+(chartMl?'; the Quick Reference chart shows '+(+chartMl).toFixed(1)+' mL':'')+' - size not shown.');}}
       else if(t.pageSize&&/[\d.]+ mL/.test(t.label))t.label=t.label.replace(/[\d.]+ mL/,(+t.pageSize).toFixed(1)+' mL'); }
+    /* v3.9.16 (K. Williams 2026-12-16): bundled pairs - LifeLabs specifies SST 3.5 mL and says the second test is included:
+       Insulin fasting ("2. Fasting Glucose test is included.") and Thyroglobulin Antibodies ("Note: Thyroglobulin is included.").
+       When the tube holds only that pair, show Gold SST 3.5 mL. If a third test joins the tube, the normal shared-tube size applies.
+       The general 3.5 vs 5 mL rule (t207/t211) is otherwise unchanged. */
+    if(/sst/i.test(t.label)){const ids=uniq(t.members.flatMap(m=>m.unit.ids));
+      const pair=[['tg_ab','thyroglobulin']].some(p=>ids.length===2&&p.every(i=>ids.includes(i))); // v3.9.17 (K. Williams 2026-12-16): Fasting insulin + Fasting glucose -> 5 mL (normal shared-tube size)
+      if(pair){t.label='SST gold top 3.5 mL';t.sstSize={ml:3.5,from:'v3916 bundled pair'};}}
+    /* v3.9.17: Quick Reference Collection Chart (Doc#49141) is the first point of reference for tube size (K. Williams 2026-12-16).
+       (a) SST35_TDM "The following tests can be combined in one 3.5mL SST gold top tube" (Carbamazepine, Theophylline, Digoxin, Valproic Acid, Phenobarbital):
+           stays 3.5 mL when these tests share the tube, unless a test whose LifeLabs page says 5 mL is in it.
+       (b) SST50_SEP "Each of the following tests must be collected in a separate 5.0mL SST gold top tubes" (AMH, ...): 5.0 mL, even though the AMH page says 3.5 mL. */
+    if(/sst/i.test(t.label)&&t.group&&t.group.id==='SST35_TDM'&&uniq(t.members.map(m=>m.unit.key)).length>1){
+      const five=t.members.some(m=>m.c&&nominalMl(m.c.container)===5);
+      if(!five){t.label='SST gold top 3.5 mL';t.sstSize={ml:3.5,from:'chart SST35_TDM'};}}
+    if(/sst/i.test(t.label)&&t.group&&t.group.id==='SST50_SEP'&&t.members.some(m=>m.unit.ids.includes('amh'))){
+      t.label='SST gold top 5.0 mL';t.sstSize={ml:5,from:'chart SST50_SEP'};}
     t.chartOnly=t.members.filter(m=>!m.c).map(m=>m.unit.name);t.typeKey=t.css+'|'+(t.sstSize&&t.sstSize.ml==null?(t.sstSize.conflict?'mixed':'nosize'):g?(nominalMl(t.label)||g.tube.sizeMl):(nominalMl(t.label)||(t.css==='gold'?5:null)));}
   // t205 (K. Williams 2026-10-20): a test not on the LifeLabs Quick Reference chart needs its own tube - it never shares, and no 'may share' hint is shown
   /* t211 (K. Williams 2026-10-20): "A 'confirm with lab' alert is not required if it is just alerting the user that the test is not on the quick reference guide." - own tube card, no alert */

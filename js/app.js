@@ -5,7 +5,7 @@
 const $=id=>document.getElementById(id);
 let cvReady=null,ocrWorker=null,current=null;
 const D=window.ReqDict;
-const APP_VERSION='v3.9.14'; // must match version.json and VERSION in sw.js
+const APP_VERSION='v3.9.17'; // must match version.json and VERSION in sw.js
 const APP_DATE='2026-12-16'; // fallback only (v3.9.13): the header date is read from version.json
 if(window.Verification)window.Verification.version=APP_VERSION; // v3.9.0: shown in the pre-filled 'Flag a discrepancy' link
 

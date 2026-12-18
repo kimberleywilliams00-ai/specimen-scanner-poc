@@ -19,7 +19,7 @@ const ENTRY_SHORT={creatinine:'Creatinine',electrolytes_na_k:'Lytes (Na, K)',ele
   c_diff:'C. difficile',infectious_diarrhea_panel:'Diarrhea panel (stool)',nt_probnp:'NT-proBNP',pth:'PTH',cd4_sph:'CD4',heme_interp:'Smear review',afp:'AFP',ck:'CK',psa:'PSA',hfe_confirm:'HFE',urine_pregnancy:'Urine pregnancy',fit_ll:'FIT',urea:'Urea',sodium:'Sodium',potassium:'Potassium',magnesium:'Magnesium',iron:'Iron',prothrombin_time:'INR',phosphorus:'Phosphorus',glucose:'Glucose',calcium:'Calcium',albumin:'Albumin',valproic_acid:'Valproic acid',hcv_genotype_ll:'HCV genotype',bilirubin_total:'Bilirubin',bilirubin_direct:'Direct bilirubin',bilirubin_indirect:'Indirect bilirubin',ferritin:'Ferritin',vitamin_b12:'B12',ast:'AST',alt:'ALT',ggt:'GGT',alp:'ALP',acr_urine:'Urine ACR',ct_gc_urine:'Chlamydia/GC urine',cs_urine:'Urine culture',cs_urine_if_indicated:'Urine culture if indicated',urine_macroscopic:'Urinalysis (dipstick)',urine_microscopic:'Urine microscopic',ct_gc_trich_self_vag:'CT/GC/Trich self-swab',osmolality_urine:'Urine osmolality',sodium_urine:'Urine sodium',potassium_urine:'Urine potassium',protein_urine:'Urine protein',uric_acid_urine:'Urine uric acid',medical_drug_panel_urine:'Medical drug panel (urine)'};
 const DICT_SHORT={cbc_diff:'CBC + diff',cbc:'CBC',alt_ast_ggt:'ALT, AST, GGT',hcv_rna_quant:'HCV RNA',hcv_genotype:'HCV genotype',hiv_vl:'HIV viral load',
   inr:'INR',d_dimer:'D-dimer',ptt:'PTT',esr:'ESR',crp:'CRP',ferritin:'Ferritin',b12:'B12',a1c:'A1c',lipids:'Lipids',acr:'Urine ACR',
-  glucose_fasting:'Fasting glucose',glucose_random:'Glucose',drug_valproic:'Valproic acid',ct_ng_urine:'Chlamydia/GC urine',hbv_dna:'HBV DNA',
+  glucose_fasting:'Fasting glucose',insulin_fasting:'Fasting insulin',insulin_random:'Random insulin',insulin_2h_pc:'Insulin 2h pc', // v3.9.16: distinct insulin names (were all 'Insulin' after dropping '(...)')glucose_random:'Glucose',drug_valproic:'Valproic acid',ct_ng_urine:'Chlamydia/GC urine',hbv_dna:'HBV DNA',
   hbeag:'HBeAg',hbsag:'HBsAg',hcv_screen:'Hep C antibody',syphilis:'Syphilis',hiv_serology:'HIV serology',fibrinogen:'Fibrinogen',
   ct_ng_rectal:'Chlamydia/GC rectal',ct_ng_throat:'Chlamydia/GC throat',ct_ng_vaginal:'Chlamydia/GC vaginal',ct_ng_cervix:'Chlamydia/GC cervix',
   ct_ng_urethra:'Chlamydia/GC urethra',urine_trich:'Trichomonas urine',trich:'Trichomonas (site not stated)',trich_cervix:'Trichomonas cervix',trich_vaginal:'Trichomonas vaginal',trich_urethra:'Trichomonas urethra',ct_gc_trich_self:'Chlamydia/GC + Trichomonas (self-collected)',ct_ng_nosite:'Chlamydia/GC (site not stated)',culture_urine:'Urine culture',urine_macro_culture:'Urinalysis + culture',
@@ -331,7 +331,8 @@ function v3911Cleanup(host){
       } else seen.add(h);}}
   }
   // clear document labels on every link in the plan
-  for(const a of host.querySelectorAll('a[href]')){a.dataset.v3911orig=a.textContent.trim();const lab=v3911Label(a);if(lab&&a.textContent.trim()!==lab)a.textContent=lab;}
+  for(const a of host.querySelectorAll('a[href]')){a.dataset.v3911orig=a.textContent.trim();if(a.classList.contains('tn')&&/^https?:\/\/(tests\.)?lifelabs\.com\//.test(a.getAttribute('href')||''))continue; // v3.9.16: LifeLabs test-name headings show the plain test name (still linked); handbook/document headings keep their label
+    const lab=v3911Label(a);if(lab&&a.textContent.trim()!==lab)a.textContent=lab;}
 }
 
 function render(host,items,opts){
@@ -397,7 +398,10 @@ function render(host,items,opts){
     for(const [k,x] of [...facts.entries()].sort((a,b)=>ord(a[0])-ord(b[0])))out.push(x.srcs.size===1&&x.srcs.has('elab')
       ?el('div',{class:'tc-prep'},x.f.ph.replace(/\.$/,'')+' - as per ',el('a',{href:ELAB_URL,target:'_blank',rel:'noopener',text:'BCCDC eLab handbook'}))
       :el('div',{class:'tc-prep'},x.f.ph)); // turn 42 (K. Williams): no test-name prefix - guidance applies to the whole tube
-    if(t.pairLine)out.push(el('div',{class:'tc-prep'},t.pairLine));return out;};
+    if(t.pairLine)out.push(el('div',{class:'tc-prep'},t.pairLine));
+    /* v3.9.17 (Katch QA audit): Insulin 2h pc - LifeLabs page, External Additional Information, verbatim */
+    if(us.some(u=>u.ids.includes('insulin_2h_pc')&&u.entry&&(u.entry.additionalInfo||[]).includes('Note: Glucose 2h pc is also required.')))out.push(el('div',{class:'tc-prep'},'Note: Glucose 2h pc is also required.'));
+    return out;};
   /* turn 35 (K. Williams): urine cups - her exact one-line wording, shown only when a test in the cup carries the fact; no prefixes,
      no step quotes, no label lines. Container / local-practice lines move to Details (review mode). */
   const isCup=t=>!!t.cupRule||/urine cup/i.test(t.label||'');
@@ -420,7 +424,7 @@ function render(host,items,opts){
   const isHepProfileUnit=u=>u.ids.includes('hep_acute')||u.ids.includes('hep_chronic')||(u.entry&&(u.entry.id==='hepatitis_acute'||u.entry.id==='hep_b_carrier'));
   /* turn 232 (K. Williams): acute/chronic panel titles stay on BOTH halves. Turn 231 Hep C rename reverted. */
   const titleBits=t=>{
-    const us=t.members.map(m=>m.unit).filter(u=>!t.members.map(m=>m.unit).some(v=>v!==u&&shortName(v).startsWith(shortName(u)+' '))); // turn 42: Urinalysis hide
+    const us=t.members.map(m=>m.unit).filter(u=>!t.members.map(m=>m.unit).some(v=>v!==u&&(/^Urinalysis/.test(shortName(u))&&shortName(v).startsWith(shortName(u)+' ')))); // turn 42: Urinalysis hide; v3.9.16: only for Urinalysis names (it also hid Thyroglobulin next to Thyroglobulin antibodies)
     return us.map(u=>nameLink(u));};
   /* turn 234 (K. Williams): pairing cue lives in the grey .tc-comp line (“… panel, tube 1 of 2 includes: …”); digits for scanability. Turn 233: panel markers only — HIV/syphilis/Hep A immune stay in the title. */
   const compLine=t=>{const ps=t.members.filter(m=>m.unit.entry&&(m.unit.entry.includesDictIds||[]).length);if(!ps.length)return null;const bc=isBCCDC(t);const out=[];
@@ -664,8 +668,8 @@ const V3912_DOC_LINKS=[
  {pages:['C-S-URINE-Lower-Mainland','C-S-URINE-IF-INDICATED-Lower-Mainland','URINE-MACROSCOPIC-Lower-Mainland','URINE-MICROSCOPIC-Lower-Mainland','URINE-MICROSCOPIC-IF-INDICATED-Lower-Mainland'],label:'Patient collection instructions – urine C&S',url:'https://lifelabs.azureedge.net/lifelabs-wp-cdn/2018/09/Urine-TB-AFB-C_S-06-08.pdf'},
  {pages:['CHLAMYDIA--GC-DNA-ASSAY---URINE-Lower-Mainland','TRICHOMONAS-URINE-Lower-Mainland'],label:'Patient collection instructions – urine CT/GC/Trichomonas',url:'https://lifelabs.azureedge.net/lifelabs-wp-cdn/2019/01/Urine-Chlamydia-Gonorrhea-Trichomonas.pdf'},
  {pages:['CHLAMYDIA-AND-GONORRHOEA-NON-GENITAL-SITE-Lower-Mainland','CHLAMYDIA-and-GC-Lower-Mainland'],label:'LifeLabs collection instructions – Chlamydia/GC',url:'https://lifelabs.azureedge.net/lifelabs-wp-cdn/2020/02/Chlamydia-and-gonorrhea-Collection-Instructions-LifeLabs-BC.pdf'},
- // v3.9.13 (K. Williams 2026-12-16): LifeLabs fasting preparation sheet Doc.#53520 'Patient Instructions - Blood Tests: Lipids and Glucose'
- {pages:['GLUCOSE-FASTING-Lower-Mainland','LIPID-PROFILE-FULL-Lower-Mainland','INSULIN-2h-pc-Lower-Mainland'],labels:['Follow-up Lipid Profile – LifeLabs test directory'],label:'Patient preparation instructions – Fasting, glucose and lipids (LifeLabs)',url:'https://lifelabs.azureedge.net/lifelabs-wp-cdn/2019/03/Blood-Tests-Lipids-and-Glucose-English.pdf'},];
+ // v3.9.13 (K. Williams 2026-12-16): LifeLabs fasting preparation sheet; v3.9.15: + Insulin fasting (LifeLabs: "Fasting Glucose test is included.") Doc.#53520 'Patient Instructions - Blood Tests: Lipids and Glucose'
+ {pages:['GLUCOSE-FASTING-Lower-Mainland','LIPID-PROFILE-FULL-Lower-Mainland','INSULIN-2h-pc-Lower-Mainland','INSULIN-FASTING-Lower-Mainland'],labels:['Follow-up Lipid Profile – LifeLabs test directory','Follow-up Lipid Profile'],label:'Patient preparation instructions – Fasting, glucose and lipids (LifeLabs)',url:'https://lifelabs.azureedge.net/lifelabs-wp-cdn/2019/03/Blood-Tests-Lipids-and-Glucose-English.pdf'},];
 function v3912DocLinks(card){
   // a grouped card (.tgrp) lists several tests, each in its own .tl-body: link documents per test line
   const units=card.classList.contains('tgrp')?[...card.querySelectorAll('.tl-body')]:[card];
@@ -685,13 +689,72 @@ function v3912DocLinks(card){
     for(const x of [...card.querySelectorAll('.tl-body .tc-doc')]){const a2=x.querySelector('a');const h=a2&&a2.getAttribute('href');if(!h)continue;
       if(seen.has(h)&&/Blood-Tests-Lipids-and-Glucose-English\.pdf/.test(h))x.remove();else seen.add(h);}} // only the fasting preparation sheet is de-duplicated
 }
+/* v3.9.17 (Katch QA audit): remove repeated lines and repeated document links on one card face.
+   - fasting: "Patient must fast for a minimum of 8-12 hours." (Insulin fasting) repeats "A fasting interval of at least 8-12 hours must precede this test."
+   - cortisol: "Seat excited or out-of-breath patients for 20 minutes before ..." in two LifeLabs wordings
+   - AM/PM cortisol interval sentence in two wordings
+   - the same link (same href) twice on one card face (e.g. grouped urine cards, GTT notices) */
+const V3917_SAME=[['Patient must fast for a minimum of 8-12 hours.','A fasting interval of at least 8-12 hours must precede this test.'],
+  ['Seat excited or out-of-breath patients for 20 minutes before collecting specimen.',null],
+  ['If ordered with an AM Cortisol, the PM Cortisol must be collected a minimum 6 hours apart, preferably 8 hours apart, but not more than 24 hours apart, unless specifically requested by medical practitioner.',null]];
+function v3917Dedup(host){
+  const faces=[...host.querySelectorAll('.tcard')];
+  for(const card0 of faces){
+   const scopes=card0.classList.contains('tgrp')?[...card0.querySelectorAll('.tl-body')]:[card0];
+   for(const card of scopes.concat(card0.classList.contains('tgrp')?[card0]:[])){
+    const linksOnly=card===card0&&card0.classList.contains('tgrp');
+    if(linksOnly){const hs=new Set();
+      for(const a of [...card.querySelectorAll('a[href]')].filter(a=>!a.closest('details'))){const h=a.getAttribute('href');
+        if(a.classList.contains('tn')){hs.add(h);continue;}
+        if(hs.has(h)){const box=a.parentElement;if(box&&box!==card&&box.children.length===1&&!box.classList.contains('tc-tests'))box.remove();else a.remove();}
+        else hs.add(h);}
+      continue;}
+    const lines=[...card.querySelectorAll('.tc-prep,.tc-kit')].filter(x=>!x.closest('details'));
+    const txt=x=>x.textContent.trim();
+    // exact duplicates
+    const seen=new Set();for(const x of lines){const t=txt(x);if(x.querySelector('a'))continue;if(seen.has(t))x.remove();else seen.add(t);}
+    const live=lines.filter(x=>x.isConnected);
+    // fasting near-duplicate
+    const g=live.find(x=>txt(x)==='A fasting interval of at least 8-12 hours must precede this test.');
+    if(g)for(const x of live)if(txt(x)==='Patient must fast for a minimum of 8-12 hours.')x.remove();
+    // seat excited: keep the first wording
+    const seat=live.filter(x=>x.isConnected&&/^Seat excited or out-of-breath patients for 20 minutes before/.test(txt(x)));
+    for(const x of seat.slice(1))x.remove();
+    // AM/PM interval sentence twice
+    const apart=live.filter(x=>x.isConnected&&/Cortisol must be collected a minimum 6 hours apart/.test(txt(x)));
+    for(const x of apart.slice(1))x.remove();
+    // repeated links on the same card face
+    const hs=new Set();
+    for(const a of [...card.querySelectorAll('a[href]')].filter(a=>!a.closest('details'))){const h=a.getAttribute('href');
+      if(a.classList.contains('tn')){hs.add(h);continue;}
+      if(hs.has(h)){const box=a.parentElement;if(box&&box!==card&&box.children.length===1&&!box.classList.contains('tc-tests'))box.remove();else a.remove();}
+      else hs.add(h);}
+   }
+  }
+  // v3.9.17: GTT notice + a fasting blood card: the fasting preparation sheet is linked once (keep it on the tube card)
+  {const F=/Blood-Tests-Lipids-and-Glucose-English\.pdf/;
+   const onCard=[...host.querySelectorAll('.tcard a[href]')].some(a=>!a.closest('details')&&F.test(a.getAttribute('href')));
+   if(onCard)for(const a of [...host.querySelectorAll('a[href]')].filter(a=>!a.closest('details')&&!a.closest('.tcard')&&F.test(a.getAttribute('href')))){const box=a.parentElement;if(box&&box!==host&&box.children.length===1)box.remove();else a.remove();}}
+  // links repeated outside cards (GTT "no collection info" notices: test directory, fasting sheet)
+  const hs=new Set();
+  for(const a of [...host.querySelectorAll('a[href]')].filter(a=>!a.closest('details')&&!a.closest('.tcard'))){const h=a.getAttribute('href');
+    if(hs.has(h)&&!/Quick-Reference-Collection-Chart|ORDER-OF-DRAW|STI%20screening/i.test(h)){const box=a.parentElement;if(box&&box!==host&&box.children.length===1)box.remove();else a.remove();}
+    else hs.add(h);}
+}
+/* v3.9.17: Vaginitis - initial (BCCDC eLab) card face: plain-word storage. The numeric stability line stays in Details. */
+function v3917VagStorage(host){
+  for(const card of host.querySelectorAll('.tcard'))for(const x of [...card.children]){
+    if(x.tagName==='DETAILS')continue;
+    if(x.classList.contains('tc-kit')&&/^Specimen is stable at 2-8 C for up to 24 hours\.?$/.test(x.textContent.trim()))x.remove();}
+}
 function v3912(host){
   for(const card of host.querySelectorAll('.tcard')){
     const face=[...card.children].filter(x=>x.tagName!=='DETAILS');const det=card.querySelector('details');
     v3912CopyEdits(card,face,det);
     v3912Storage(face);
     v3912DocLinks(card);}
-  v3913GttLinks(host);}
+  v3913GttLinks(host);
+  v3917VagStorage(host);v3917Dedup(host);}
 /* v3.9.13: GTT tests have no collection card (shown as 'no collection info in the app'); link the preparation sheet on that notice.
    The 50 g gestational screen is not covered by the sheet, so it is not linked. */
 const V3913_GTT=['GTT - gestational confirmation (75 g)','GTT - non-gestational'];
